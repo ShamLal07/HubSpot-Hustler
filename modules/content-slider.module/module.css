@@ -1,3 +1,7 @@
+.content-slider {
+  padding: clamp(56px, 5.5vw, 76px) 0 clamp(68px, 6.5vw, 90px);
+}
+
 .content-slider__header {
   align-items: flex-end;
   display: flex;
@@ -50,7 +54,8 @@
 .content-slider__count {
   color: var(--h-slate-600);
   font-family: var(--h-font-display);
-  font-size: 14px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
   letter-spacing: 0.06em;
   min-width: 56px;
@@ -95,17 +100,17 @@
 }
 
 .content-slider__metric {
-  background-color: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: var(--h-radius-pill);
-  bottom: 20px;
+  background-color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  bottom: 18px;
   color: #ffffff;
   font-family: var(--h-font-display);
-  font-size: 13px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
-  left: 20px;
-  padding: 8px 16px;
+  left: 18px;
+  padding: 6px 12px;
   position: absolute;
 }
 

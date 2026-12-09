@@ -18,21 +18,21 @@
         "name": "eyebrow",
         "label": "Eyebrow",
         "type": "text",
-        "default": "Start Your Transformation"
+        "default": "Get Started"
       },
       {
         "id": "cta_banner.heading",
         "name": "heading",
         "label": "Headline",
         "type": "text",
-        "default": "Ready to scale your enterprise digital architecture?"
+        "default": "Ready to review your current setup?"
       },
       {
         "id": "cta_banner.description",
         "name": "description",
         "label": "Description",
         "type": "text",
-        "default": "Speak with our solutions architects for a tailored platform walkthrough and security assessment."
+        "default": "Book a 30-minute walkthrough with our solutions team to plan your rollout."
       },
       {
         "id": "cta_banner.primary_cta_text",
@@ -111,7 +111,7 @@
         "name": "tagline",
         "label": "Company Summary",
         "type": "text",
-        "default": "Modular enterprise digital experiences engineered for performance, governance, and sustainable growth."
+        "default": "Modular HubSpot CMS architecture, live data directories, and dependable engineering support."
       },
       {
         "id": "brand_group.contact_email",

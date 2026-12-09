@@ -1,3 +1,7 @@
+.info-popup-cards {
+  padding: clamp(56px, 5.5vw, 76px) 0 clamp(68px, 7vw, 96px);
+}
+
 .info-popup-cards__card {
   display: flex;
   flex-direction: column;
@@ -27,50 +31,25 @@
   background-color: var(--h-accent);
   border: 2px solid #ffffff;
   border-radius: 50%;
-  bottom: 16px;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+  bottom: 14px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24);
   color: #ffffff;
   cursor: pointer;
   display: inline-flex;
-  height: 46px;
+  height: 42px;
   justify-content: center;
   padding: 0;
   position: absolute;
-  right: 16px;
-  transition: transform 0.3s var(--h-ease), background-color 0.25s var(--h-ease);
-  width: 46px;
+  right: 14px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  width: 42px;
   z-index: 2;
 }
 
 .info-popup-cards__plus-btn:hover,
 .info-popup-cards__plus-btn:focus-visible {
   background-color: var(--h-navy-900);
-  transform: scale(1.08) rotate(90deg);
-}
-
-.info-popup-cards__plus-btn::after {
-  animation: hPlusPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  border: 2px solid rgba(37, 99, 235, 0.55);
-  border-radius: 50%;
-  content: "";
-  inset: -5px;
-  pointer-events: none;
-  position: absolute;
-}
-
-@keyframes hPlusPulse {
-  0% {
-    opacity: 0.85;
-    transform: scale(0.95);
-  }
-  70% {
-    opacity: 0;
-    transform: scale(1.38);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.38);
-  }
+  transform: scale(1.06);
 }
 
 .info-popup-cards__body {
@@ -117,9 +96,8 @@
 }
 
 .info-popup-modal__backdrop {
-  animation: hFadeIn 0.25s var(--h-ease) forwards;
-  background-color: rgba(9, 15, 29, 0.72);
-  backdrop-filter: blur(6px);
+  animation: hFadeIn 0.2s ease forwards;
+  background-color: rgba(9, 15, 29, 0.66);
   inset: 0;
   position: fixed;
 }

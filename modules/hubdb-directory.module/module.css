@@ -1,3 +1,7 @@
+.hubdb-directory {
+  padding: clamp(60px, 6vw, 80px) 0 clamp(76px, 7.5vw, 104px);
+}
+
 .hubdb-directory__toolbar {
   align-items: center;
   background-color: var(--h-surface);

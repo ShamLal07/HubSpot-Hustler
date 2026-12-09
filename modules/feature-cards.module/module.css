@@ -1,3 +1,7 @@
+.feature-cards {
+  padding: clamp(64px, 6.5vw, 96px) 0 clamp(52px, 5vw, 72px);
+}
+
 .feature-cards__item {
   display: flex;
   flex-direction: column;
@@ -5,26 +9,10 @@
   position: relative;
 }
 
-.feature-cards__item::after {
-  background: linear-gradient(90deg, var(--h-accent) 0%, var(--h-accent-teal) 100%);
-  bottom: 0;
-  content: "";
-  height: 3px;
-  left: 0;
-  position: absolute;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.35s var(--h-ease);
-  width: 100%;
-}
-
-.feature-cards__item:hover::after {
-  transform: scaleX(1);
-}
-
 .feature-cards__media {
   aspect-ratio: 16 / 10;
   background-color: var(--h-surface-subtle);
+  border-bottom: 1px solid var(--h-border);
   overflow: hidden;
   position: relative;
 }
@@ -32,49 +20,48 @@
 .feature-cards__img {
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s var(--h-ease);
+  transition: transform 0.35s ease;
   width: 100%;
 }
 
 .feature-cards__item:hover .feature-cards__img {
-  transform: scale(1.06);
+  transform: scale(1.03);
 }
 
 .feature-cards__badge {
-  background-color: rgba(15, 23, 42, 0.82);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--h-radius-pill);
+  background-color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
-  left: 16px;
+  left: 14px;
   letter-spacing: 0.06em;
-  padding: 5px 12px;
+  padding: 4px 10px;
   position: absolute;
   text-transform: uppercase;
-  top: 16px;
+  top: 14px;
 }
 
 .feature-cards__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 26px 26px 28px;
+  padding: 22px 24px 24px;
 }
 
 .feature-cards__title {
   color: var(--h-navy-900);
-  font-size: 20px;
-  margin-bottom: 10px;
+  font-size: 19px;
+  margin-bottom: 8px;
 }
 
 .feature-cards__desc {
   color: var(--h-slate-600);
   flex: 1;
   font-size: 15px;
-  line-height: 1.65;
-  margin-bottom: 20px;
+  line-height: 1.62;
+  margin-bottom: 18px;
 }
 
 .feature-cards__link {
@@ -82,16 +69,16 @@
   color: var(--h-accent);
   display: inline-flex;
   font-size: 14px;
-  font-weight: 700;
-  gap: 8px;
+  font-weight: 600;
+  gap: 6px;
   margin-top: auto;
 }
 
 .feature-cards__link svg {
-  transition: transform 0.25s var(--h-ease);
+  transition: transform 0.2s ease;
 }
 
 .feature-cards__link:hover svg,
 .feature-cards__item:hover .feature-cards__link svg {
-  transform: translateX(4px);
+  transform: translateX(3px);
 }

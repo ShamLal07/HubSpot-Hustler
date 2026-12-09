@@ -1,21 +1,13 @@
 .site-footer {
-  background: linear-gradient(180deg, #0b1222 0%, #060a14 100%);
+  background-color: #090f1d;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--h-text-muted-on-dark);
-  overflow: hidden;
-  padding: clamp(56px, 6vw, 88px) 0 32px;
+  padding: clamp(56px, 6vw, 84px) 0 32px;
   position: relative;
 }
 
 .site-footer__glow {
-  background: radial-gradient(circle at 20% 0%, rgba(37, 99, 235, 0.22) 0%, rgba(14, 165, 233, 0.08) 40%, transparent 72%);
-  height: 460px;
-  left: -10%;
-  pointer-events: none;
-  position: absolute;
-  top: -140px;
-  width: 75%;
-  z-index: 0;
+  display: none;
 }
 
 .site-footer__container {
@@ -26,18 +18,15 @@
 /* Pre-Footer Executive CTA Card */
 .site-footer__cta-card {
   align-items: center;
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.92) 55%, rgba(30, 58, 138, 0.72) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(96, 165, 250, 0.28);
-  border-radius: var(--h-radius-xl);
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background-color: #111a2e;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--h-radius-lg);
   display: flex;
   flex-wrap: wrap;
   gap: 28px;
   justify-content: space-between;
-  margin-bottom: clamp(44px, 5vw, 64px);
-  padding: clamp(28px, 3.8vw, 44px);
+  margin-bottom: clamp(44px, 5vw, 60px);
+  padding: clamp(26px, 3.5vw, 40px);
 }
 
 .site-footer__cta-copy {
@@ -201,13 +190,13 @@ a.site-footer__contact-item:focus {
 }
 
 .site-footer__col-title::after {
-  background: linear-gradient(90deg, #2563eb, #38bdf8);
+  background-color: var(--h-accent);
   bottom: -1px;
   content: "";
   height: 2px;
   left: 0;
   position: absolute;
-  width: 32px;
+  width: 28px;
 }
 
 .site-footer__list {

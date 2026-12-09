@@ -39,21 +39,21 @@
   --h-gutter: clamp(16px, 2.5vw, 28px);
 
   /* Radii */
-  --h-radius-sm: 8px;
-  --h-radius-md: 12px;
-  --h-radius-lg: 16px;
-  --h-radius-xl: 24px;
+  --h-radius-sm: 6px;
+  --h-radius-md: 8px;
+  --h-radius-lg: 10px;
+  --h-radius-xl: 12px;
   --h-radius-pill: 9999px;
 
   /* Elevation */
-  --h-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --h-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
-  --h-shadow-md: 0 14px 32px rgba(15, 23, 42, 0.09);
-  --h-shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.16);
+  --h-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --h-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --h-shadow-md: 0 8px 22px rgba(15, 23, 42, 0.07);
+  --h-shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12);
 
   /* Motion */
-  --h-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --h-duration: 0.35s;
+  --h-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --h-duration: 0.24s;
 }
 
 html {
@@ -139,6 +139,8 @@ body,
 
 .h-section--muted {
   background-color: var(--h-surface-muted);
+  border-bottom: 1px solid var(--h-border);
+  border-top: 1px solid var(--h-border);
 }
 
 .h-section--dark {
@@ -175,62 +177,43 @@ body,
 
 .h-eyebrow {
   align-items: center;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(239, 246, 255, 0.62) 100%);
-  backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  border: 1px solid rgba(37, 99, 235, 0.24);
-  border-radius: var(--h-radius-pill);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  background-color: var(--h-accent-soft);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  border-radius: 4px;
   color: var(--h-accent);
   display: inline-flex;
   font-family: var(--h-font-sans);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   gap: 8px;
-  letter-spacing: 0.08em;
-  margin-bottom: 14px;
-  padding: 7px 15px;
+  letter-spacing: 0.09em;
+  margin-bottom: 12px;
+  padding: 5px 11px;
   text-transform: uppercase;
-  transition: transform 0.25s var(--h-ease), box-shadow 0.25s var(--h-ease), border-color 0.25s var(--h-ease);
-}
-
-.h-eyebrow::before {
-  background: linear-gradient(135deg, var(--h-accent) 0%, var(--h-accent-teal) 100%);
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
-  content: "";
-  flex-shrink: 0;
-  height: 6px;
-  width: 6px;
 }
 
 .h-section--muted .h-eyebrow {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(219, 234, 254, 0.52) 100%);
-  border-color: rgba(37, 99, 235, 0.22);
+  background-color: #ffffff;
+  border-color: var(--h-border-strong);
+  color: var(--h-accent);
 }
 
 .h-section--dark .h-eyebrow {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(37, 99, 235, 0.22) 100%);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border-color: rgba(147, 197, 253, 0.38);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  color: #dbeafe;
-}
-
-.h-section--dark .h-eyebrow::before {
-  background: #38bdf8;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24);
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #bfdbfe;
 }
 
 .h-heading {
-  font-size: clamp(28px, 3.2vw, 42px);
-  margin-bottom: 14px;
+  font-size: clamp(27px, 3vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
 }
 
 .h-subheading {
   color: var(--h-slate-600);
-  font-size: clamp(15px, 1.4vw, 18px);
+  font-size: clamp(15px, 1.35vw, 17px);
   line-height: 1.65;
 }
 
@@ -311,71 +294,52 @@ button.h-btn {
   cursor: pointer;
   display: inline-flex;
   font-family: var(--h-font-sans);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
-  gap: 9px;
+  gap: 8px;
   justify-content: center;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.005em;
   line-height: 1.2;
-  overflow: hidden;
-  padding: 14px 26px;
+  padding: 12px 22px;
   position: relative;
   text-align: center;
   text-decoration: none;
   text-transform: none;
   transition:
-    background-color 0.28s var(--h-ease),
-    border-color 0.28s var(--h-ease),
-    color 0.28s var(--h-ease),
-    box-shadow 0.28s var(--h-ease),
-    transform 0.28s var(--h-ease);
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
   white-space: nowrap;
-  z-index: 1;
 }
 
 .h-btn svg {
   flex-shrink: 0;
-  transition: transform 0.28s var(--h-ease);
+  transition: transform 0.2s ease;
 }
 
 .h-btn:hover svg {
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
 .h-btn:active {
-  transform: translateY(0) scale(0.98) !important;
+  transform: translateY(0) !important;
 }
 
 .h-btn:focus-visible {
   outline: 2px solid var(--h-accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .h-module a.h-btn--primary,
 .h-module button.h-btn--primary,
 a.h-btn--primary,
 button.h-btn--primary {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  border-color: #2563eb;
-  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+  background-color: var(--h-accent);
+  border-color: var(--h-accent);
+  box-shadow: var(--h-shadow-xs);
   color: #ffffff;
-}
-
-.h-btn--primary::before {
-  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
-  content: "";
-  height: 100%;
-  left: -120%;
-  pointer-events: none;
-  position: absolute;
-  top: 0;
-  transition: left 0.55s var(--h-ease);
-  width: 100%;
-  z-index: -1;
-}
-
-.h-btn--primary:hover::before {
-  left: 120%;
 }
 
 .h-module a.h-btn--primary:hover,
@@ -384,11 +348,11 @@ button.h-btn--primary {
 .h-module button.h-btn--primary:focus,
 a.h-btn--primary:hover,
 button.h-btn--primary:hover {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-  border-color: #1d4ed8;
-  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.42);
+  background-color: var(--h-accent-hover);
+  border-color: var(--h-accent-hover);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
   color: #ffffff;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .h-module a.h-btn--secondary,
@@ -409,19 +373,16 @@ a.h-btn--secondary:hover,
 button.h-btn--secondary:hover {
   background-color: var(--h-navy-900);
   border-color: var(--h-navy-900);
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.2);
   color: #ffffff;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .h-module a.h-btn--outline-light,
 .h-module button.h-btn--outline-light,
 a.h-btn--outline-light,
 button.h-btn--outline-light {
-  background-color: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-color: rgba(255, 255, 255, 0.45);
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.48);
   color: #ffffff;
 }
 
@@ -433,9 +394,8 @@ a.h-btn--outline-light:hover,
 button.h-btn--outline-light:hover {
   background-color: #ffffff;
   border-color: #ffffff;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
   color: var(--h-navy-900);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .h-module a.h-btn--ghost,
@@ -464,7 +424,7 @@ a.h-btn--ghost:hover {
 .h-card:hover {
   border-color: var(--h-border-strong);
   box-shadow: var(--h-shadow-md);
-  transform: translateY(-4px);
+  transform: translateY(-2px);
 }
 
 /* Accessibility Helper */
@@ -495,18 +455,16 @@ a.h-btn--ghost:hover {
 }
 
 /* ==========================================================================
-   IntersectionObserver AOS-Style Scroll Animations
-   Supports both [data-animate] and [data-aos] presets.
+   Subtle IntersectionObserver Scroll Fade
    ========================================================================== */
 
 .h-anim-ready [data-animate],
 .h-anim-ready [data-aos] {
   opacity: 0;
-  transform: translate3d(0, 40px, 0);
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
 }
 
 .h-anim-ready [data-animate="fade"],
@@ -516,32 +474,26 @@ a.h-btn--ghost:hover {
 
 .h-anim-ready [data-animate="fade-down"],
 .h-anim-ready [data-aos="fade-down"] {
-  transform: translate3d(0, -36px, 0);
+  transform: translate3d(0, -12px, 0);
 }
 
 .h-anim-ready [data-animate="fade-left"],
 .h-anim-ready [data-aos="fade-left"] {
-  transform: translate3d(44px, 0, 0);
+  transform: translate3d(16px, 0, 0);
 }
 
 .h-anim-ready [data-animate="fade-right"],
 .h-anim-ready [data-aos="fade-right"] {
-  transform: translate3d(-44px, 0, 0);
+  transform: translate3d(-16px, 0, 0);
 }
 
 .h-anim-ready [data-animate="zoom-in"],
-.h-anim-ready [data-aos="zoom-in"] {
-  transform: scale(0.9);
-}
-
+.h-anim-ready [data-aos="zoom-in"],
 .h-anim-ready [data-animate="zoom-in-up"],
-.h-anim-ready [data-aos="zoom-in-up"] {
-  transform: translate3d(0, 34px, 0) scale(0.94);
-}
-
+.h-anim-ready [data-aos="zoom-in-up"],
 .h-anim-ready [data-animate="flip-up"],
 .h-anim-ready [data-aos="flip-up"] {
-  transform: perspective(900px) translate3d(0, 28px, 0) rotateX(10deg);
+  transform: translate3d(0, 14px, 0);
 }
 
 .h-anim-ready [data-animate].is-visible,
@@ -552,17 +504,17 @@ a.h-btn--ghost:hover {
 }
 
 .h-anim-ready [data-animate-delay="1"],
-.h-anim-ready [data-aos-delay="100"] { transition-delay: 0.08s; }
+.h-anim-ready [data-aos-delay="100"] { transition-delay: 0.05s; }
 .h-anim-ready [data-animate-delay="2"],
-.h-anim-ready [data-aos-delay="200"] { transition-delay: 0.16s; }
+.h-anim-ready [data-aos-delay="200"] { transition-delay: 0.1s; }
 .h-anim-ready [data-animate-delay="3"],
-.h-anim-ready [data-aos-delay="300"] { transition-delay: 0.24s; }
+.h-anim-ready [data-aos-delay="300"] { transition-delay: 0.15s; }
 .h-anim-ready [data-animate-delay="4"],
-.h-anim-ready [data-aos-delay="400"] { transition-delay: 0.32s; }
+.h-anim-ready [data-aos-delay="400"] { transition-delay: 0.2s; }
 .h-anim-ready [data-animate-delay="5"],
-.h-anim-ready [data-aos-delay="500"] { transition-delay: 0.4s; }
+.h-anim-ready [data-aos-delay="500"] { transition-delay: 0.25s; }
 .h-anim-ready [data-animate-delay="6"],
-.h-anim-ready [data-aos-delay="600"] { transition-delay: 0.48s; }
+.h-anim-ready [data-aos-delay="600"] { transition-delay: 0.3s; }
 
 /* Never hide content inside HubSpot inline editor */
 .hs-inline-edit [data-animate],

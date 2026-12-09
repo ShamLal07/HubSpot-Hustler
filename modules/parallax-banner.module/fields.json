@@ -5,7 +5,7 @@
     "label": "Eyebrow",
     "type": "text",
     "tab": "CONTENT",
-    "default": "Global Infrastructure"
+    "default": "Infrastructure"
   },
   {
     "id": "heading",
@@ -13,7 +13,7 @@
     "label": "Heading",
     "type": "text",
     "tab": "CONTENT",
-    "default": "Engineered for enterprise reliability across every region"
+    "default": "Built to stay fast and dependable under load"
   },
   {
     "id": "description",
@@ -21,7 +21,7 @@
     "label": "Description",
     "type": "text",
     "tab": "CONTENT",
-    "default": "Deploy mission-critical experiences backed by automated governance, low-latency global edge delivery, and dedicated architectural support."
+    "default": "Every deployment runs on audited security controls, regional caching, and round-the-clock engineering coverage."
   },
   {
     "id": "background_image",

@@ -92,43 +92,43 @@
     ],
     "default": [
       {
-        "eyebrow": "Enterprise Strategy",
-        "heading": "Build resilient digital foundations for scale",
-        "description": "Unify operations, customer intelligence, and automated workflows into one cohesive enterprise platform.",
+        "eyebrow": "Core Platform",
+        "heading": "Software built for teams that ship every day",
+        "description": "Keep operations, reporting, and customer records in one place without stitching together five different tools.",
         "background_image": { "src": "", "alt": "Enterprise digital foundations", "loading": "eager" },
-        "primary_cta_text": "Explore Capabilities",
+        "primary_cta_text": "See How It Works",
         "primary_cta_link": { "url": { "type": "EXTERNAL", "href": "#feature-cards" }, "open_in_new_tab": false, "no_follow": false },
         "secondary_cta_text": "Book a Demo",
         "secondary_cta_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false }
       },
       {
-        "eyebrow": "Operational Excellence",
-        "heading": "Turn complex data into confident executive action",
-        "description": "Surface cross-functional KPIs in real time so leadership teams can move from insight to execution faster.",
+        "eyebrow": "Live Reporting",
+        "heading": "Clear numbers across every department",
+        "description": "Track project delivery, response times, and revenue metrics in real time instead of waiting on weekly spreadsheets.",
         "background_image": { "src": "", "alt": "Executive analytics", "loading": "lazy" },
-        "primary_cta_text": "View Platform Tabs",
+        "primary_cta_text": "Explore Workspace",
         "primary_cta_link": { "url": { "type": "EXTERNAL", "href": "#content-tabs" }, "open_in_new_tab": false, "no_follow": false },
-        "secondary_cta_text": "Browse Directory",
+        "secondary_cta_text": "Browse Partners",
         "secondary_cta_link": { "url": { "type": "EXTERNAL", "href": "#hubdb-directory" }, "open_in_new_tab": false, "no_follow": false }
       },
       {
-        "eyebrow": "Security & Governance",
-        "heading": "Enterprise-grade trust at every touchpoint",
-        "description": "Designed with role-based access, auditability, and 99.99% uptime commitments for regulated industries.",
+        "eyebrow": "Security & Access",
+        "heading": "Built-in permissions for regulated teams",
+        "description": "Role-based access controls, full audit logs, and a 99.99% uptime SLA backed by dedicated engineering support.",
         "background_image": { "src": "", "alt": "Enterprise security", "loading": "lazy" },
-        "primary_cta_text": "See Architecture",
+        "primary_cta_text": "Infrastructure Details",
         "primary_cta_link": { "url": { "type": "EXTERNAL", "href": "#parallax-banner" }, "open_in_new_tab": false, "no_follow": false },
         "secondary_cta_text": "Read FAQs",
         "secondary_cta_link": { "url": { "type": "EXTERNAL", "href": "#faq-accordion" }, "open_in_new_tab": false, "no_follow": false }
       },
       {
-        "eyebrow": "Global Delivery",
-        "heading": "Partner with specialists who deliver measurable ROI",
-        "description": "From discovery to global rollout, our certified advisory network supports every stage of transformation.",
+        "eyebrow": "Implementation",
+        "heading": "Direct support from discovery to launch",
+        "description": "Work with senior engineers and certified partners who help migrate your data and train your internal staff.",
         "background_image": { "src": "", "alt": "Global advisory network", "loading": "lazy" },
-        "primary_cta_text": "Client Outcomes",
+        "primary_cta_text": "Client Stories",
         "primary_cta_link": { "url": { "type": "EXTERNAL", "href": "#content-slider" }, "open_in_new_tab": false, "no_follow": false },
-        "secondary_cta_text": "Contact Our Team",
+        "secondary_cta_text": "Talk to Sales",
         "secondary_cta_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false }
       }
     ]

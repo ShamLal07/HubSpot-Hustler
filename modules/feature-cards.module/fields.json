@@ -11,21 +11,21 @@
         "name": "eyebrow",
         "label": "Eyebrow",
         "type": "text",
-        "default": "Core Capabilities"
+        "default": "What We Do"
       },
       {
         "id": "section_header.heading",
         "name": "heading",
         "label": "Heading",
         "type": "text",
-        "default": "Purpose-built capabilities for modern enterprises"
+        "default": "Practical systems for day-to-day operations"
       },
       {
         "id": "section_header.subheading",
         "name": "subheading",
         "label": "Subheading",
         "type": "text",
-        "default": "Combine strategic advisory, connected cloud systems, and disciplined execution across every business unit."
+        "default": "Everything from architecture planning to CRM integration and ongoing team support."
       }
     ]
   },
@@ -102,26 +102,26 @@
     "default": [
       {
         "image": { "src": "", "alt": "Enterprise digital strategy", "loading": "lazy" },
-        "badge": "Strategy",
-        "title": "Enterprise Architecture",
-        "description": "Align cross-functional teams around a unified roadmap built for long-term scalability and operational clarity.",
-        "link_text": "Explore strategy",
+        "badge": "Planning",
+        "title": "System Architecture",
+        "description": "Map out your CRM, CMS, and internal databases so teams share reliable data from day one.",
+        "link_text": "See platform tabs",
         "link": { "url": { "type": "EXTERNAL", "href": "#content-tabs" }, "open_in_new_tab": false, "no_follow": false }
       },
       {
         "image": { "src": "", "alt": "Intelligent process automation", "loading": "lazy" },
-        "badge": "Automation",
-        "title": "Intelligent Workflows",
-        "description": "Eliminate manual bottlenecks with event-driven orchestration, clean data pipelines, and automated governance.",
-        "link_text": "See workflows",
+        "badge": "Workflows",
+        "title": "Automated Handoffs",
+        "description": "Cut out manual spreadsheet imports with clear approval rules and automated record updates.",
+        "link_text": "View specifications",
         "link": { "url": { "type": "EXTERNAL", "href": "#info-popup-cards" }, "open_in_new_tab": false, "no_follow": false }
       },
       {
         "image": { "src": "", "alt": "Global delivery and advisory", "loading": "lazy" },
-        "badge": "Advisory",
-        "title": "Dedicated Delivery",
-        "description": "Partner directly with senior architects and certified specialists to accelerate deployment and adoption.",
-        "link_text": "Meet our experts",
+        "badge": "Support",
+        "title": "Hands-On Rollout",
+        "description": "Work directly with our engineers and regional partners during migration, QA, and launch.",
+        "link_text": "Browse partners",
         "link": { "url": { "type": "EXTERNAL", "href": "#hubdb-directory" }, "open_in_new_tab": false, "no_follow": false }
       }
     ]
@@ -155,7 +155,7 @@
           [ "center", "Centered" ],
           [ "left", "Left Aligned" ]
         ],
-        "default": "center"
+        "default": "left"
       }
     ]
   }

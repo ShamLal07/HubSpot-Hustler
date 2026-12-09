@@ -1,8 +1,12 @@
+.content-tabs {
+  padding: clamp(64px, 6vw, 84px) 0 clamp(54px, 5vw, 72px);
+}
+
 .content-tabs__shell {
   background-color: var(--h-surface);
   border: 1px solid var(--h-border);
   border-radius: var(--h-radius-xl);
-  box-shadow: var(--h-shadow-sm);
+  box-shadow: var(--h-shadow-xs);
   overflow: hidden;
 }
 

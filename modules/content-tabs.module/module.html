@@ -1,7 +1,7 @@
 <section id="content-tabs-{{ name }}" class="h-module h-section content-tabs" data-content-tabs>
   <div class="h-container">
     {% if module.section_header.eyebrow or module.section_header.heading or module.section_header.subheading %}
-      <header class="h-section-header h-section-header--center" data-animate="fade-up">
+      <header class="h-section-header" data-animate="fade-up">
         {% if module.section_header.eyebrow %}
           <span class="h-eyebrow">{{ module.section_header.eyebrow|escape_html }}</span>
         {% endif %}
