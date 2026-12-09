@@ -1,0 +1,158 @@
+{% set slide_count = module.slides|length %}
+{% set overlay_alpha = (module.settings.overlay_opacity|default(70)) / 100 %}
+
+<section
+  id="hero-slider-{{ name }}"
+  class="h-module hero-slider"
+  data-hero-slider
+  data-autoplay="{{ module.settings.autoplay ? 'true' : 'false' }}"
+  data-interval="{{ module.settings.autoplay_speed|default(6000) }}"
+  aria-roledescription="carousel"
+  aria-label="Featured highlights"
+>
+  <div class="hero-slider__viewport">
+    <div class="hero-slider__track">
+      {% for slide in module.slides %}
+        {% set bg_src = slide.background_image.src %}
+        {% if not bg_src %}
+          {% set mod_idx = loop.index0 % 4 %}
+          {% if mod_idx == 0 %}
+            {% set bg_src = get_asset_url("../../images/corporate/hero-1.jpg") %}
+          {% elif mod_idx == 1 %}
+            {% set bg_src = get_asset_url("../../images/corporate/hero-2.jpg") %}
+          {% elif mod_idx == 2 %}
+            {% set bg_src = get_asset_url("../../images/corporate/hero-3.jpg") %}
+          {% else %}
+            {% set bg_src = get_asset_url("../../images/corporate/hero-4.jpg") %}
+          {% endif %}
+        {% endif %}
+
+        <article
+          class="hero-slider__slide {% if loop.first %}is-active{% endif %}"
+          data-slide-index="{{ loop.index0 }}"
+          aria-hidden="{{ loop.first ? 'false' : 'true' }}"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="Slide {{ loop.index }} of {{ slide_count }}"
+        >
+          <div
+            class="hero-slider__bg"
+            style="background-image: url('{{ bg_src|escape_url }}');"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="hero-slider__overlay"
+            style="--hero-overlay-alpha: {{ overlay_alpha }};"
+            aria-hidden="true"
+          ></div>
+
+          <div class="h-container hero-slider__content-wrap">
+            <div class="hero-slider__content">
+              {% if slide.eyebrow %}
+                <span class="h-eyebrow hero-slider__eyebrow">{{ slide.eyebrow|escape_html }}</span>
+              {% endif %}
+
+              {% if loop.first %}
+                <h1 class="hero-slider__heading">{{ slide.heading|escape_html }}</h1>
+              {% else %}
+                <h2 class="hero-slider__heading">{{ slide.heading|escape_html }}</h2>
+              {% endif %}
+
+              {% if slide.description %}
+                <p class="hero-slider__desc">{{ slide.description|escape_html }}</p>
+              {% endif %}
+
+              {% if slide.primary_cta_text or slide.secondary_cta_text %}
+                <div class="hero-slider__actions">
+                  {% if slide.primary_cta_text %}
+                    {% set p_href = slide.primary_cta_link.url.href or "#" %}
+                    {% if slide.primary_cta_link.url.type == "EMAIL_ADDRESS" %}
+                      {% set p_href = "mailto:" ~ p_href %}
+                    {% endif %}
+                    <a
+                      class="h-btn h-btn--primary"
+                      href="{{ p_href|escape_url }}"
+                      {% if slide.primary_cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+                    >
+                      {{ slide.primary_cta_text|escape_html }}
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </a>
+                  {% endif %}
+
+                  {% if slide.secondary_cta_text %}
+                    {% set s_href = slide.secondary_cta_link.url.href or "#" %}
+                    {% if slide.secondary_cta_link.url.type == "EMAIL_ADDRESS" %}
+                      {% set s_href = "mailto:" ~ s_href %}
+                    {% endif %}
+                    <a
+                      class="h-btn h-btn--outline-light"
+                      href="{{ s_href|escape_url }}"
+                      {% if slide.secondary_cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+                    >
+                      {{ slide.secondary_cta_text|escape_html }}
+                    </a>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% if slide_count > 1 %}
+      <div class="h-container hero-slider__controls">
+        <div class="hero-slider__dots" role="tablist" aria-label="Slide pagination">
+          {% for slide in module.slides %}
+            <button
+              type="button"
+              class="hero-slider__dot {% if loop.first %}is-active{% endif %}"
+              data-slide-to="{{ loop.index0 }}"
+              role="tab"
+              aria-selected="{{ loop.first ? 'true' : 'false' }}"
+              aria-label="Go to slide {{ loop.index }}"
+            >
+              <span class="hero-slider__dot-bar"></span>
+            </button>
+          {% endfor %}
+        </div>
+
+        <a href="#feature-cards" class="hero-slider__scroll-cue" aria-label="Scroll to next section">
+          <span>Scroll</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+
+        <div class="hero-slider__arrows">
+          <button
+            type="button"
+            class="hero-slider__arrow hero-slider__arrow--prev"
+            data-slide-prev
+            aria-label="Previous slide"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <span class="hero-slider__counter" aria-live="polite">
+            <span data-slide-current>01</span> / <span>{{ "%02d"|format(slide_count) }}</span>
+          </span>
+          <button
+            type="button"
+            class="hero-slider__arrow hero-slider__arrow--next"
+            data-slide-next
+            aria-label="Next slide"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>

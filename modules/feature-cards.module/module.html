@@ -1,0 +1,80 @@
+{% set section_bg_class = module.styles.background == "muted" ? "h-section--muted" : "" %}
+{% set header_align_class = module.styles.header_alignment == "center" ? "h-section-header--center" : "" %}
+
+<section id="feature-cards-{{ name }}" class="h-module h-section {{ section_bg_class }} feature-cards">
+  <div class="h-container">
+    {% if module.section_header.eyebrow or module.section_header.heading or module.section_header.subheading %}
+      <header class="h-section-header {{ header_align_class }}" data-animate="fade-up">
+        {% if module.section_header.eyebrow %}
+          <span class="h-eyebrow">{{ module.section_header.eyebrow|escape_html }}</span>
+        {% endif %}
+        {% if module.section_header.heading %}
+          <h2 class="h-heading">{{ module.section_header.heading|escape_html }}</h2>
+        {% endif %}
+        {% if module.section_header.subheading %}
+          <p class="h-subheading">{{ module.section_header.subheading|escape_html }}</p>
+        {% endif %}
+      </header>
+    {% endif %}
+
+    <div class="h-grid h-grid--3 feature-cards__grid">
+      {% for card in module.cards %}
+        {% set card_img = card.image.src %}
+        {% if not card_img %}
+          {% set mod_idx = loop.index0 % 3 %}
+          {% if mod_idx == 0 %}
+            {% set card_img = get_asset_url("../../images/corporate/feature-1.jpg") %}
+          {% elif mod_idx == 1 %}
+            {% set card_img = get_asset_url("../../images/corporate/feature-2.jpg") %}
+          {% else %}
+            {% set card_img = get_asset_url("../../images/corporate/feature-3.jpg") %}
+          {% endif %}
+        {% endif %}
+
+        {% set delay_step = ((loop.index0 % 3) + 1) %}
+        {% set card_href = card.link.url.href or "#" %}
+        {% if card.link.url.type == "EMAIL_ADDRESS" %}
+          {% set card_href = "mailto:" ~ card_href %}
+        {% endif %}
+
+        <article class="h-card feature-cards__item" data-animate="zoom-in-up" data-animate-delay="{{ delay_step }}">
+          <div class="feature-cards__media">
+            <img
+              class="feature-cards__img"
+              src="{{ card_img|escape_url }}"
+              alt="{{ card.image.alt|default(card.title)|escape_attr }}"
+              loading="{{ card.image.loading|default('lazy') }}"
+            >
+            {% if card.badge %}
+              <span class="feature-cards__badge">{{ card.badge|escape_html }}</span>
+            {% endif %}
+          </div>
+
+          <div class="feature-cards__body">
+            {% if card.title %}
+              <h3 class="feature-cards__title">{{ card.title|escape_html }}</h3>
+            {% endif %}
+            {% if card.description %}
+              <p class="feature-cards__desc">{{ card.description|escape_html }}</p>
+            {% endif %}
+
+            {% if card.link_text %}
+              <a
+                class="feature-cards__link"
+                href="{{ card_href|escape_url }}"
+                {% if card.link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+                {% if card.link.no_follow %}rel="nofollow"{% endif %}
+              >
+                <span>{{ card.link_text|escape_html }}</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

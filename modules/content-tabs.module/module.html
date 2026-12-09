@@ -1,0 +1,108 @@
+<section id="content-tabs-{{ name }}" class="h-module h-section content-tabs" data-content-tabs>
+  <div class="h-container">
+    {% if module.section_header.eyebrow or module.section_header.heading or module.section_header.subheading %}
+      <header class="h-section-header h-section-header--center" data-animate="fade-up">
+        {% if module.section_header.eyebrow %}
+          <span class="h-eyebrow">{{ module.section_header.eyebrow|escape_html }}</span>
+        {% endif %}
+        {% if module.section_header.heading %}
+          <h2 class="h-heading">{{ module.section_header.heading|escape_html }}</h2>
+        {% endif %}
+        {% if module.section_header.subheading %}
+          <p class="h-subheading">{{ module.section_header.subheading|escape_html }}</p>
+        {% endif %}
+      </header>
+    {% endif %}
+
+    <div class="content-tabs__shell" data-animate="zoom-in-up" data-animate-delay="1">
+      <div class="content-tabs__tablist" role="tablist" aria-label="{{ module.section_header.heading|default('Interactive tabs')|escape_attr }}">
+        {% for tab in module.tabs %}
+          {% set is_first = loop.first %}
+          {% set tab_id = "tab-" ~ name ~ "-" ~ loop.index %}
+          {% set panel_id = "tabpanel-" ~ name ~ "-" ~ loop.index %}
+          <button
+            type="button"
+            id="{{ tab_id }}"
+            class="content-tabs__tab {% if is_first %}is-active{% endif %}"
+            role="tab"
+            aria-selected="{{ is_first ? 'true' : 'false' }}"
+            aria-controls="{{ panel_id }}"
+            tabindex="{{ is_first ? '0' : '-1' }}"
+            data-tab-target="{{ loop.index0 }}"
+          >
+            {% if tab.tab_badge %}
+              <span class="content-tabs__tab-badge">{{ tab.tab_badge|escape_html }}</span>
+            {% endif %}
+            <span class="content-tabs__tab-title">{{ tab.tab_title|escape_html }}</span>
+          </button>
+        {% endfor %}
+      </div>
+
+      <div class="content-tabs__panels">
+        {% for tab in module.tabs %}
+          {% set is_first = loop.first %}
+          {% set tab_id = "tab-" ~ name ~ "-" ~ loop.index %}
+          {% set panel_id = "tabpanel-" ~ name ~ "-" ~ loop.index %}
+          {% set panel_img = tab.panel_image.src %}
+          {% if not panel_img %}
+            {% set mod_idx = loop.index0 % 4 %}
+            {% if mod_idx == 0 %}
+              {% set panel_img = get_asset_url("../../images/corporate/feature-3.jpg") %}
+            {% elif mod_idx == 1 %}
+              {% set panel_img = get_asset_url("../../images/corporate/popup-2.jpg") %}
+            {% elif mod_idx == 2 %}
+              {% set panel_img = get_asset_url("../../images/corporate/feature-1.jpg") %}
+            {% else %}
+              {% set panel_img = get_asset_url("../../images/corporate/feature-2.jpg") %}
+            {% endif %}
+          {% endif %}
+          {% set cta_href = tab.cta_link.url.href or "#" %}
+          {% if tab.cta_link.url.type == "EMAIL_ADDRESS" %}
+            {% set cta_href = "mailto:" ~ cta_href %}
+          {% endif %}
+
+          <div
+            id="{{ panel_id }}"
+            class="content-tabs__panel {% if is_first %}is-active{% endif %}"
+            role="tabpanel"
+            aria-labelledby="{{ tab_id }}"
+            data-tab-panel="{{ loop.index0 }}"
+            {% if not is_first %}hidden{% endif %}
+          >
+            <div class="content-tabs__panel-grid">
+              <div class="content-tabs__panel-copy">
+                {% if tab.panel_heading %}
+                  <h3 class="content-tabs__panel-heading">{{ tab.panel_heading|escape_html }}</h3>
+                {% endif %}
+                {% if tab.panel_content %}
+                  <div class="content-tabs__panel-rich">
+                    {{ tab.panel_content|sanitize_html }}
+                  </div>
+                {% endif %}
+                {% if tab.cta_text %}
+                  <div class="content-tabs__panel-cta">
+                    <a
+                      class="h-btn h-btn--primary"
+                      href="{{ cta_href|escape_url }}"
+                      {% if tab.cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+                    >
+                      {{ tab.cta_text|escape_html }}
+                    </a>
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="content-tabs__panel-media">
+                <img
+                  src="{{ panel_img|escape_url }}"
+                  alt="{{ tab.panel_image.alt|default(tab.panel_heading)|escape_attr }}"
+                  loading="{{ tab.panel_image.loading|default('lazy') }}"
+                >
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

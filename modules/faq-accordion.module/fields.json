@@ -1,0 +1,112 @@
+[
+  {
+    "id": "section_header",
+    "name": "section_header",
+    "label": "Section Intro",
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "section_header.eyebrow",
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "type": "text",
+        "default": "Frequently Asked Questions"
+      },
+      {
+        "id": "section_header.heading",
+        "name": "heading",
+        "label": "Heading",
+        "type": "text",
+        "default": "Clarity on onboarding, security, and enterprise support"
+      },
+      {
+        "id": "section_header.subheading",
+        "name": "subheading",
+        "label": "Subheading",
+        "type": "text",
+        "default": "Everything your technical, procurement, and leadership stakeholders need to evaluate a rollout."
+      },
+      {
+        "id": "section_header.cta_text",
+        "name": "cta_text",
+        "label": "Support CTA Label",
+        "type": "text",
+        "default": "Contact Solutions Team"
+      },
+      {
+        "id": "section_header.cta_link",
+        "name": "cta_link",
+        "label": "Support CTA Link",
+        "type": "link",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "#"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "faqs",
+    "name": "faqs",
+    "label": "FAQ Items",
+    "type": "group",
+    "tab": "CONTENT",
+    "occurrence": {
+      "min": 1,
+      "max": 20,
+      "default": 5,
+      "sorting_label_field": "faqs.question"
+    },
+    "children": [
+      {
+        "id": "faqs.question",
+        "name": "question",
+        "label": "Question",
+        "type": "text",
+        "default": "How quickly can our organization onboard?"
+      },
+      {
+        "id": "faqs.answer",
+        "name": "answer",
+        "label": "Answer",
+        "type": "richtext",
+        "default": "<p>Most enterprise teams launch their core workspace within 3 to 4 weeks with guided architecture reviews, HubDB migration support, and administrator training.</p>"
+      }
+    ],
+    "default": [
+      {
+        "question": "How long does a typical enterprise implementation take?",
+        "answer": "<p>Standard deployments complete in 3 to 5 weeks. Our solutions architects begin with a structured discovery sprint, configure reusable templates and HubDB tables, and run QA validation before launch.</p>"
+      },
+      {
+        "question": "Can our marketing team edit all sections without writing code?",
+        "answer": "<p>Yes. Every section in this theme is built as an independent custom module with structured HubSpot fields, repeaters, image controls, and safe defaults for effortless page editing.</p>"
+      },
+      {
+        "question": "How does the HubDB directory handle live updates?",
+        "answer": "<p>Any updates published to your connected HubDB table automatically reflect in the directory module, including dynamic category tags, metadata, and search filtering.</p>"
+      },
+      {
+        "question": "What security and accessibility standards are supported?",
+        "answer": "<p>Components follow semantic HTML5 landmarks, WCAG 2.1 AA contrast and keyboard navigation patterns, and enterprise HubSpot CMS security best practices.</p>"
+      },
+      {
+        "question": "Do you offer post-launch SLA support and optimization?",
+        "answer": "<p>Yes. Dedicated enablement plans include 99.9% uptime monitoring, quarterly Core Web Vitals audits, and ongoing module enhancements as your team scales.</p>"
+      }
+    ]
+  },
+  {
+    "id": "allow_multiple",
+    "name": "allow_multiple",
+    "label": "Allow Multiple Items Open Simultaneously",
+    "type": "boolean",
+    "tab": "STYLE",
+    "default": false
+  }
+]

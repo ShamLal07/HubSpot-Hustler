@@ -1,0 +1,151 @@
+{% set total_slides = module.slides|length %}
+
+<section
+  id="content-slider-{{ name }}"
+  class="h-module h-section h-section--muted content-slider"
+  data-content-slider
+  aria-roledescription="carousel"
+  aria-label="{{ module.section_header.heading|default('Featured stories')|escape_attr }}"
+>
+  <div class="h-container">
+    <div class="content-slider__header" data-animate="fade-up">
+      <div class="content-slider__intro">
+        {% if module.section_header.eyebrow %}
+          <span class="h-eyebrow">{{ module.section_header.eyebrow|escape_html }}</span>
+        {% endif %}
+        {% if module.section_header.heading %}
+          <h2 class="h-heading">{{ module.section_header.heading|escape_html }}</h2>
+        {% endif %}
+        {% if module.section_header.subheading %}
+          <p class="h-subheading">{{ module.section_header.subheading|escape_html }}</p>
+        {% endif %}
+      </div>
+
+      {% if total_slides > 1 %}
+        <div class="content-slider__nav">
+          <button
+            type="button"
+            class="content-slider__arrow content-slider__arrow--prev"
+            data-cs-prev
+            aria-label="Previous content slide"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <span class="content-slider__count" aria-live="polite">
+            <span data-cs-current>01</span> / {{ "%02d"|format(total_slides) }}
+          </span>
+          <button
+            type="button"
+            class="content-slider__arrow content-slider__arrow--next"
+            data-cs-next
+            aria-label="Next content slide"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="content-slider__viewport" data-animate="zoom-in-up" data-animate-delay="1">
+      <div class="content-slider__track" data-cs-track>
+        {% for slide in module.slides %}
+          {% set slide_img = slide.image.src %}
+          {% if not slide_img %}
+            {% set mod_idx = loop.index0 % 3 %}
+            {% if mod_idx == 0 %}
+              {% set slide_img = get_asset_url("../../images/corporate/case-1.jpg") %}
+            {% elif mod_idx == 1 %}
+              {% set slide_img = get_asset_url("../../images/corporate/case-2.jpg") %}
+            {% else %}
+              {% set slide_img = get_asset_url("../../images/corporate/hero-1.jpg") %}
+            {% endif %}
+          {% endif %}
+          {% set cta_href = slide.cta_link.url.href or "#" %}
+          {% if slide.cta_link.url.type == "EMAIL_ADDRESS" %}
+            {% set cta_href = "mailto:" ~ cta_href %}
+          {% endif %}
+
+          <article
+            class="content-slider__slide {% if loop.first %}is-active{% endif %}"
+            data-cs-slide
+            role="group"
+            aria-roledescription="slide"
+            aria-label="Slide {{ loop.index }} of {{ total_slides }}"
+            aria-hidden="{{ loop.first ? 'false' : 'true' }}"
+          >
+            <div class="content-slider__card">
+              <div class="content-slider__media">
+                <img
+                  src="{{ slide_img|escape_url }}"
+                  alt="{{ slide.image.alt|default(slide.title)|escape_attr }}"
+                  loading="{{ slide.image.loading|default('lazy') }}"
+                >
+                {% if slide.metric %}
+                  <span class="content-slider__metric">{{ slide.metric|escape_html }}</span>
+                {% endif %}
+              </div>
+
+              <div class="content-slider__body">
+                {% if slide.tag %}
+                  <span class="content-slider__tag">{{ slide.tag|escape_html }}</span>
+                {% endif %}
+
+                {% if slide.title %}
+                  <h3 class="content-slider__title">{{ slide.title|escape_html }}</h3>
+                {% endif %}
+
+                {% if slide.summary %}
+                  <p class="content-slider__text">{{ slide.summary|escape_html }}</p>
+                {% endif %}
+
+                {% if slide.author_name or slide.author_role %}
+                  <div class="content-slider__author">
+                    {% if slide.author_name %}
+                      <strong class="content-slider__author-name">{{ slide.author_name|escape_html }}</strong>
+                    {% endif %}
+                    {% if slide.author_role %}
+                      <span class="content-slider__author-role">{{ slide.author_role|escape_html }}</span>
+                    {% endif %}
+                  </div>
+                {% endif %}
+
+                {% if slide.cta_text %}
+                  <div class="content-slider__cta">
+                    <a
+                      class="h-btn h-btn--primary"
+                      href="{{ cta_href|escape_url }}"
+                      {% if slide.cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+                    >
+                      {{ slide.cta_text|escape_html }}
+                    </a>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if total_slides > 1 %}
+      <div class="content-slider__dots" role="tablist" aria-label="Content slide pagination">
+        {% for slide in module.slides %}
+          <button
+            type="button"
+            class="content-slider__dot {% if loop.first %}is-active{% endif %}"
+            data-cs-dot="{{ loop.index0 }}"
+            role="tab"
+            aria-selected="{{ loop.first ? 'true' : 'false' }}"
+            aria-label="Go to slide {{ loop.index }}"
+          ></button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>

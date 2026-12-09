@@ -1,0 +1,173 @@
+[
+  {
+    "id": "slides",
+    "name": "slides",
+    "label": "Hero Slides (Minimum 4)",
+    "type": "group",
+    "tab": "CONTENT",
+    "occurrence": {
+      "min": 4,
+      "max": 10,
+      "default": 4,
+      "sorting_label_field": "slides.heading"
+    },
+    "children": [
+      {
+        "id": "slides.eyebrow",
+        "name": "eyebrow",
+        "label": "Eyebrow Badge",
+        "type": "text",
+        "default": "Enterprise Solutions"
+      },
+      {
+        "id": "slides.heading",
+        "name": "heading",
+        "label": "Headline",
+        "type": "text",
+        "default": "Accelerate growth with modern digital infrastructure"
+      },
+      {
+        "id": "slides.description",
+        "name": "description",
+        "label": "Description",
+        "type": "text",
+        "default": "Empower global teams with unified workflows, resilient cloud architecture, and real-time operational clarity."
+      },
+      {
+        "id": "slides.background_image",
+        "name": "background_image",
+        "label": "Background Image",
+        "type": "image",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "default": {
+          "src": "",
+          "alt": "Corporate banner background",
+          "loading": "eager"
+        }
+      },
+      {
+        "id": "slides.primary_cta_text",
+        "name": "primary_cta_text",
+        "label": "Primary CTA Label",
+        "type": "text",
+        "default": "Explore Solutions"
+      },
+      {
+        "id": "slides.primary_cta_link",
+        "name": "primary_cta_link",
+        "label": "Primary CTA Link",
+        "type": "link",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "#feature-cards"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "id": "slides.secondary_cta_text",
+        "name": "secondary_cta_text",
+        "label": "Secondary CTA Label",
+        "type": "text",
+        "default": "Schedule Consultation"
+      },
+      {
+        "id": "slides.secondary_cta_link",
+        "name": "secondary_cta_link",
+        "label": "Secondary CTA Link",
+        "type": "link",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "#"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ],
+    "default": [
+      {
+        "eyebrow": "Enterprise Strategy",
+        "heading": "Build resilient digital foundations for scale",
+        "description": "Unify operations, customer intelligence, and automated workflows into one cohesive enterprise platform.",
+        "background_image": { "src": "", "alt": "Enterprise digital foundations", "loading": "eager" },
+        "primary_cta_text": "Explore Capabilities",
+        "primary_cta_link": { "url": { "type": "EXTERNAL", "href": "#feature-cards" }, "open_in_new_tab": false, "no_follow": false },
+        "secondary_cta_text": "Book a Demo",
+        "secondary_cta_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "eyebrow": "Operational Excellence",
+        "heading": "Turn complex data into confident executive action",
+        "description": "Surface cross-functional KPIs in real time so leadership teams can move from insight to execution faster.",
+        "background_image": { "src": "", "alt": "Executive analytics", "loading": "lazy" },
+        "primary_cta_text": "View Platform Tabs",
+        "primary_cta_link": { "url": { "type": "EXTERNAL", "href": "#content-tabs" }, "open_in_new_tab": false, "no_follow": false },
+        "secondary_cta_text": "Browse Directory",
+        "secondary_cta_link": { "url": { "type": "EXTERNAL", "href": "#hubdb-directory" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "eyebrow": "Security & Governance",
+        "heading": "Enterprise-grade trust at every touchpoint",
+        "description": "Designed with role-based access, auditability, and 99.99% uptime commitments for regulated industries.",
+        "background_image": { "src": "", "alt": "Enterprise security", "loading": "lazy" },
+        "primary_cta_text": "See Architecture",
+        "primary_cta_link": { "url": { "type": "EXTERNAL", "href": "#parallax-banner" }, "open_in_new_tab": false, "no_follow": false },
+        "secondary_cta_text": "Read FAQs",
+        "secondary_cta_link": { "url": { "type": "EXTERNAL", "href": "#faq-accordion" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "eyebrow": "Global Delivery",
+        "heading": "Partner with specialists who deliver measurable ROI",
+        "description": "From discovery to global rollout, our certified advisory network supports every stage of transformation.",
+        "background_image": { "src": "", "alt": "Global advisory network", "loading": "lazy" },
+        "primary_cta_text": "Client Outcomes",
+        "primary_cta_link": { "url": { "type": "EXTERNAL", "href": "#content-slider" }, "open_in_new_tab": false, "no_follow": false },
+        "secondary_cta_text": "Contact Our Team",
+        "secondary_cta_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false }
+      }
+    ]
+  },
+  {
+    "id": "settings",
+    "name": "settings",
+    "label": "Slider Settings",
+    "type": "group",
+    "tab": "STYLE",
+    "children": [
+      {
+        "id": "settings.autoplay",
+        "name": "autoplay",
+        "label": "Enable Autoplay",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "settings.autoplay_speed",
+        "name": "autoplay_speed",
+        "label": "Autoplay Interval (ms)",
+        "type": "number",
+        "min": 2500,
+        "max": 12000,
+        "step": 500,
+        "default": 6000
+      },
+      {
+        "id": "settings.overlay_opacity",
+        "name": "overlay_opacity",
+        "label": "Overlay Opacity (%)",
+        "type": "number",
+        "display": "slider",
+        "min": 20,
+        "max": 90,
+        "step": 5,
+        "default": 70
+      }
+    ]
+  }
+]

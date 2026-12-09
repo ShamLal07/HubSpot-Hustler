@@ -1,0 +1,9 @@
+{
+  "global": false,
+  "content_types": [ "LANDING_PAGE", "SITE_PAGE" ],
+  "categories": [ "media", "body_content" ],
+  "host_template_types": [ "PAGE" ],
+  "label": "Hero Slider",
+  "icon": "/Hustler/images/module-icons/cta.svg",
+  "is_available_for_new_content": true
+}

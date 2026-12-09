@@ -1,0 +1,301 @@
+[
+  {
+    "id": "logo_group",
+    "name": "logo_group",
+    "label": "Logo",
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "logo_group.logo_image",
+        "name": "logo_image",
+        "label": "Logo Image",
+        "type": "image",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": false,
+        "default": {
+          "src": "",
+          "alt": "Hustler Corporate"
+        }
+      },
+      {
+        "id": "logo_group.brand_name",
+        "name": "brand_name",
+        "label": "Brand Name (Fallback & Alt)",
+        "type": "text",
+        "default": "Hustler"
+      },
+      {
+        "id": "logo_group.logo_link",
+        "name": "logo_link",
+        "label": "Logo Link",
+        "type": "link",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "/"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "navigation_source",
+    "name": "navigation_source",
+    "label": "Navigation Source",
+    "type": "choice",
+    "display": "select",
+    "tab": "CONTENT",
+    "choices": [
+      [ "custom", "Editable Menu Builder (4 Menus)" ],
+      [ "hubspot_menu", "HubSpot Navigation Menu" ]
+    ],
+    "default": "custom"
+  },
+  {
+    "id": "hubspot_menu",
+    "name": "hubspot_menu",
+    "label": "HubSpot Menu",
+    "type": "menu",
+    "tab": "CONTENT",
+    "visibility": {
+      "controlling_field_path": "navigation_source",
+      "controlling_value_regex": "hubspot_menu",
+      "operator": "EQUAL"
+    },
+    "default": "default"
+  },
+  {
+    "id": "nav_items",
+    "name": "nav_items",
+    "label": "Navigation Menus",
+    "type": "group",
+    "tab": "CONTENT",
+    "occurrence": {
+      "min": 1,
+      "max": 6,
+      "default": 4,
+      "sorting_label_field": "nav_items.menu_label"
+    },
+    "visibility": {
+      "controlling_field_path": "navigation_source",
+      "controlling_value_regex": "custom",
+      "operator": "EQUAL"
+    },
+    "children": [
+      {
+        "id": "nav_items.menu_label",
+        "name": "menu_label",
+        "label": "Menu Label",
+        "type": "text",
+        "default": "Menu Item"
+      },
+      {
+        "id": "nav_items.link",
+        "name": "link",
+        "label": "Menu Link",
+        "type": "link",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "#"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "id": "nav_items.has_dropdown",
+        "name": "has_dropdown",
+        "label": "Enable Dropdown",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "nav_items.dropdown_items",
+        "name": "dropdown_items",
+        "label": "Dropdown Links",
+        "type": "group",
+        "occurrence": {
+          "min": 0,
+          "max": 8,
+          "default": 3,
+          "sorting_label_field": "nav_items.dropdown_items.item_label"
+        },
+        "visibility": {
+          "controlling_field_path": "nav_items.has_dropdown",
+          "controlling_value_regex": "true",
+          "operator": "EQUAL"
+        },
+        "children": [
+          {
+            "id": "nav_items.dropdown_items.item_label",
+            "name": "item_label",
+            "label": "Submenu Label",
+            "type": "text",
+            "default": "Overview"
+          },
+          {
+            "id": "nav_items.dropdown_items.description",
+            "name": "description",
+            "label": "Short Description",
+            "type": "text",
+            "default": "Explore capabilities and outcomes."
+          },
+          {
+            "id": "nav_items.dropdown_items.link",
+            "name": "link",
+            "label": "Submenu Link",
+            "type": "link",
+            "default": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "#"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ]
+      }
+    ],
+    "default": [
+      {
+        "menu_label": "Solutions",
+        "link": { "url": { "type": "EXTERNAL", "href": "#feature-cards" }, "open_in_new_tab": false, "no_follow": false },
+        "has_dropdown": true,
+        "dropdown_items": [
+          {
+            "item_label": "Enterprise Strategy",
+            "description": "Align operations with measurable growth goals.",
+            "link": { "url": { "type": "EXTERNAL", "href": "#feature-cards" }, "open_in_new_tab": false, "no_follow": false }
+          },
+          {
+            "item_label": "Digital Transformation",
+            "description": "Modernize core workflows and cloud platforms.",
+            "link": { "url": { "type": "EXTERNAL", "href": "#content-tabs" }, "open_in_new_tab": false, "no_follow": false }
+          },
+          {
+            "item_label": "Analytics & Insights",
+            "description": "Real-time reporting across global teams.",
+            "link": { "url": { "type": "EXTERNAL", "href": "#info-popup-cards" }, "open_in_new_tab": false, "no_follow": false }
+          }
+        ]
+      },
+      {
+        "menu_label": "Platform",
+        "link": { "url": { "type": "EXTERNAL", "href": "#content-tabs" }, "open_in_new_tab": false, "no_follow": false },
+        "has_dropdown": true,
+        "dropdown_items": [
+          {
+            "item_label": "Workflow Engine",
+            "description": "Automate approvals and cross-team handoffs.",
+            "link": { "url": { "type": "EXTERNAL", "href": "#content-tabs" }, "open_in_new_tab": false, "no_follow": false }
+          },
+          {
+            "item_label": "Security & Compliance",
+            "description": "SOC 2 Type II controls and SSO governance.",
+            "link": { "url": { "type": "EXTERNAL", "href": "#parallax-banner" }, "open_in_new_tab": false, "no_follow": false }
+          },
+          {
+            "item_label": "Partner Directory",
+            "description": "Browse certified advisors and integrations.",
+            "link": { "url": { "type": "EXTERNAL", "href": "#hubdb-directory" }, "open_in_new_tab": false, "no_follow": false }
+          }
+        ]
+      },
+      {
+        "menu_label": "Resources",
+        "link": { "url": { "type": "EXTERNAL", "href": "#content-slider" }, "open_in_new_tab": false, "no_follow": false },
+        "has_dropdown": true,
+        "dropdown_items": [
+          {
+            "item_label": "Case Studies",
+            "description": "See how industry leaders scale with us.",
+            "link": { "url": { "type": "EXTERNAL", "href": "#content-slider" }, "open_in_new_tab": false, "no_follow": false }
+          },
+          {
+            "item_label": "Knowledge Base",
+            "description": "Guides, playbooks, and best practices.",
+            "link": { "url": { "type": "EXTERNAL", "href": "#hubdb-directory" }, "open_in_new_tab": false, "no_follow": false }
+          },
+          {
+            "item_label": "FAQs",
+            "description": "Answers on onboarding, pricing, and support.",
+            "link": { "url": { "type": "EXTERNAL", "href": "#faq-accordion" }, "open_in_new_tab": false, "no_follow": false }
+          }
+        ]
+      },
+      {
+        "menu_label": "Company",
+        "link": { "url": { "type": "EXTERNAL", "href": "#site-footer" }, "open_in_new_tab": false, "no_follow": false },
+        "has_dropdown": true,
+        "dropdown_items": [
+          {
+            "item_label": "About Us",
+            "description": "Leadership, mission, and global footprint.",
+            "link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false }
+          },
+          {
+            "item_label": "Pricing",
+            "description": "Transparent plans built for growing teams.",
+            "link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false }
+          },
+          {
+            "item_label": "Contact",
+            "description": "Connect with our advisory specialists.",
+            "link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cta_group",
+    "name": "cta_group",
+    "label": "Header CTA Button",
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "cta_group.show_cta",
+        "name": "show_cta",
+        "label": "Show CTA Button",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "cta_group.cta_text",
+        "name": "cta_text",
+        "label": "Button Label",
+        "type": "text",
+        "default": "Book a Demo"
+      },
+      {
+        "id": "cta_group.cta_link",
+        "name": "cta_link",
+        "label": "Button Link",
+        "type": "link",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "#"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "sticky_header",
+    "name": "sticky_header",
+    "label": "Sticky Header",
+    "type": "boolean",
+    "tab": "STYLE",
+    "default": true
+  }
+]

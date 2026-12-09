@@ -1,0 +1,112 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Home
+  screenshotPath: ../images/template-previews/home.png
+-->
+{% extends "./layouts/base.html" %}
+
+{% block body %}
+{% dnd_area "dnd_area"
+  label="Main section",
+  class="body-container body-container--home"
+%}
+
+  {# 2. Hero Slider (Minimum 4 Slides) #}
+  {% dnd_section
+    full_width=true,
+    padding={ "top": 0, "right": 0, "bottom": 0, "left": 0 }
+  %}
+    {% dnd_module
+      path="../modules/hero-slider",
+      label="Hero Slider"
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {# 3. Feature Cards (Three-column image cards) #}
+  {% dnd_section
+    full_width=true,
+    padding={ "top": 0, "right": 0, "bottom": 0, "left": 0 }
+  %}
+    {% dnd_module
+      path="../modules/feature-cards",
+      label="Feature Cards"
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {# 4. Parallax Banner #}
+  {% dnd_section
+    full_width=true,
+    padding={ "top": 0, "right": 0, "bottom": 0, "left": 0 }
+  %}
+    {% dnd_module
+      path="../modules/parallax-banner",
+      label="Parallax Banner"
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {# 5. Info Popup Cards (Three cards with clickable plus icons and popup) #}
+  {% dnd_section
+    full_width=true,
+    padding={ "top": 0, "right": 0, "bottom": 0, "left": 0 }
+  %}
+    {% dnd_module
+      path="../modules/info-popup-cards",
+      label="Info Popup Cards"
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {# 6. FAQ Accordion (First item open by default) #}
+  {% dnd_section
+    full_width=true,
+    padding={ "top": 0, "right": 0, "bottom": 0, "left": 0 }
+  %}
+    {% dnd_module
+      path="../modules/faq-accordion",
+      label="FAQ Accordion"
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {# 7. Content Slider (Three slides with custom arrows) #}
+  {% dnd_section
+    full_width=true,
+    padding={ "top": 0, "right": 0, "bottom": 0, "left": 0 }
+  %}
+    {% dnd_module
+      path="../modules/content-slider",
+      label="Content Slider"
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {# 8. Content Tabs (Four interactive tabs) #}
+  {% dnd_section
+    full_width=true,
+    padding={ "top": 0, "right": 0, "bottom": 0, "left": 0 }
+  %}
+    {% dnd_module
+      path="../modules/content-tabs",
+      label="Content Tabs"
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {# 9. HubDB Directory (Real HubDB data with category filters and search) #}
+  {% dnd_section
+    full_width=true,
+    padding={ "top": 0, "right": 0, "bottom": 0, "left": 0 }
+  %}
+    {% dnd_module
+      path="../modules/hubdb-directory",
+      label="HubDB Directory"
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+{% end_dnd_area %}
+{% endblock body %}

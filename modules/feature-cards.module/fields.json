@@ -1,0 +1,162 @@
+[
+  {
+    "id": "section_header",
+    "name": "section_header",
+    "label": "Section Header",
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "section_header.eyebrow",
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "type": "text",
+        "default": "Core Capabilities"
+      },
+      {
+        "id": "section_header.heading",
+        "name": "heading",
+        "label": "Heading",
+        "type": "text",
+        "default": "Purpose-built capabilities for modern enterprises"
+      },
+      {
+        "id": "section_header.subheading",
+        "name": "subheading",
+        "label": "Subheading",
+        "type": "text",
+        "default": "Combine strategic advisory, connected cloud systems, and disciplined execution across every business unit."
+      }
+    ]
+  },
+  {
+    "id": "cards",
+    "name": "cards",
+    "label": "Feature Cards",
+    "type": "group",
+    "tab": "CONTENT",
+    "occurrence": {
+      "min": 1,
+      "max": 9,
+      "default": 3,
+      "sorting_label_field": "cards.title"
+    },
+    "children": [
+      {
+        "id": "cards.image",
+        "name": "image",
+        "label": "Card Image",
+        "type": "image",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "default": {
+          "src": "",
+          "alt": "Feature card illustration",
+          "loading": "lazy"
+        }
+      },
+      {
+        "id": "cards.badge",
+        "name": "badge",
+        "label": "Category Badge",
+        "type": "text",
+        "default": "Capability"
+      },
+      {
+        "id": "cards.title",
+        "name": "title",
+        "label": "Title",
+        "type": "text",
+        "default": "Strategic Architecture"
+      },
+      {
+        "id": "cards.description",
+        "name": "description",
+        "label": "Description",
+        "type": "text",
+        "default": "Design scalable operating models that align technology investments with measurable revenue outcomes."
+      },
+      {
+        "id": "cards.link_text",
+        "name": "link_text",
+        "label": "Link Text",
+        "type": "text",
+        "default": "Learn more"
+      },
+      {
+        "id": "cards.link",
+        "name": "link",
+        "label": "Card Link",
+        "type": "link",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "#"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ],
+    "default": [
+      {
+        "image": { "src": "", "alt": "Enterprise digital strategy", "loading": "lazy" },
+        "badge": "Strategy",
+        "title": "Enterprise Architecture",
+        "description": "Align cross-functional teams around a unified roadmap built for long-term scalability and operational clarity.",
+        "link_text": "Explore strategy",
+        "link": { "url": { "type": "EXTERNAL", "href": "#content-tabs" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "image": { "src": "", "alt": "Intelligent process automation", "loading": "lazy" },
+        "badge": "Automation",
+        "title": "Intelligent Workflows",
+        "description": "Eliminate manual bottlenecks with event-driven orchestration, clean data pipelines, and automated governance.",
+        "link_text": "See workflows",
+        "link": { "url": { "type": "EXTERNAL", "href": "#info-popup-cards" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "image": { "src": "", "alt": "Global delivery and advisory", "loading": "lazy" },
+        "badge": "Advisory",
+        "title": "Dedicated Delivery",
+        "description": "Partner directly with senior architects and certified specialists to accelerate deployment and adoption.",
+        "link_text": "Meet our experts",
+        "link": { "url": { "type": "EXTERNAL", "href": "#hubdb-directory" }, "open_in_new_tab": false, "no_follow": false }
+      }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Section Styles",
+    "type": "group",
+    "tab": "STYLE",
+    "children": [
+      {
+        "id": "styles.background",
+        "name": "background",
+        "label": "Background Surface",
+        "type": "choice",
+        "display": "select",
+        "choices": [
+          [ "light", "White" ],
+          [ "muted", "Soft Slate" ]
+        ],
+        "default": "light"
+      },
+      {
+        "id": "styles.header_alignment",
+        "name": "header_alignment",
+        "label": "Header Alignment",
+        "type": "choice",
+        "display": "select",
+        "choices": [
+          [ "center", "Centered" ],
+          [ "left", "Left Aligned" ]
+        ],
+        "default": "center"
+      }
+    ]
+  }
+]

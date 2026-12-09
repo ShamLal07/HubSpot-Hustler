@@ -1,0 +1,586 @@
+/* ==========================================================================
+   Hustler Corporate Design System
+   Reusable CSS variables, layout utilities, buttons, cards, and animations.
+   ========================================================================== */
+
+:root {
+  /* Brand & Surface Palette */
+  --h-navy-950: #090f1d;
+  --h-navy-900: #0f172a;
+  --h-navy-800: #1e293b;
+  --h-slate-700: #334155;
+  --h-slate-600: #475569;
+  --h-slate-500: #64748b;
+  --h-slate-400: #94a3b8;
+  --h-border: #e2e8f0;
+  --h-border-strong: #cbd5e1;
+  --h-surface: #ffffff;
+  --h-surface-muted: #f8fafc;
+  --h-surface-subtle: #f1f5f9;
+
+  /* Accent Colors */
+  --h-accent: #2563eb;
+  --h-accent-hover: #1d4ed8;
+  --h-accent-soft: #eff6ff;
+  --h-accent-teal: #0ea5e9;
+  --h-success: #059669;
+
+  /* Text on Dark */
+  --h-text-on-dark: #f8fafc;
+  --h-text-muted-on-dark: #cbd5e1;
+
+  /* Typography */
+  --h-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --h-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout & Spacing */
+  --h-container-max: 1240px;
+  --h-section-py: clamp(56px, 6vw, 96px);
+  --h-gutter: clamp(16px, 2.5vw, 28px);
+
+  /* Radii */
+  --h-radius-sm: 8px;
+  --h-radius-md: 12px;
+  --h-radius-lg: 16px;
+  --h-radius-xl: 24px;
+  --h-radius-pill: 9999px;
+
+  /* Elevation */
+  --h-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --h-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --h-shadow-md: 0 14px 32px rgba(15, 23, 42, 0.09);
+  --h-shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.16);
+
+  /* Motion */
+  --h-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --h-duration: 0.35s;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Preserve sticky positioning inside HubSpot body wrapper */
+html,
+body,
+.body-wrapper {
+  overflow-x: clip;
+}
+
+[data-global-resource-path*="header.html"],
+.site-header-host {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* Base scoping inside custom corporate modules */
+.h-module {
+  box-sizing: border-box;
+  color: var(--h-slate-700);
+  font-family: var(--h-font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  position: relative;
+  scroll-margin-top: 84px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Protect module interactive buttons from theme-overrides.css defaults */
+.h-module :where(button:not(.h-btn)) {
+  font-family: var(--h-font-sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.h-module :where(*),
+.h-module :where(*)::before,
+.h-module :where(*)::after {
+  box-sizing: border-box;
+}
+
+.h-module :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--h-navy-900);
+  font-family: var(--h-font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+  text-transform: none;
+}
+
+.h-module :where(p) {
+  font-family: var(--h-font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.h-module :where(a),
+.h-module :where(a):hover,
+.h-module :where(a):focus,
+.h-module :where(a):active {
+  text-decoration: none;
+  transition: color 0.2s var(--h-ease), background-color 0.2s var(--h-ease), border-color 0.2s var(--h-ease), transform 0.2s var(--h-ease);
+}
+
+.h-module :where(img) {
+  display: block;
+  max-width: 100%;
+}
+
+/* Containers & Sections */
+.h-section {
+  background-color: var(--h-surface);
+  padding: var(--h-section-py) 0;
+  position: relative;
+}
+
+.h-section--muted {
+  background-color: var(--h-surface-muted);
+}
+
+.h-section--dark {
+  background-color: var(--h-navy-900);
+  color: var(--h-text-on-dark);
+}
+
+.h-section--dark :where(h1, h2, h3, h4) {
+  color: #ffffff;
+}
+
+.h-section--dark :where(p) {
+  color: var(--h-text-muted-on-dark);
+}
+
+.h-container {
+  margin: 0 auto;
+  max-width: var(--h-container-max);
+  padding: 0 24px;
+  width: 100%;
+}
+
+/* Section Headers */
+.h-section-header {
+  margin-bottom: clamp(32px, 4vw, 52px);
+  max-width: 680px;
+}
+
+.h-section-header--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.h-eyebrow {
+  align-items: center;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(239, 246, 255, 0.62) 100%);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(37, 99, 235, 0.24);
+  border-radius: var(--h-radius-pill);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  color: var(--h-accent);
+  display: inline-flex;
+  font-family: var(--h-font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  gap: 8px;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+  padding: 7px 15px;
+  text-transform: uppercase;
+  transition: transform 0.25s var(--h-ease), box-shadow 0.25s var(--h-ease), border-color 0.25s var(--h-ease);
+}
+
+.h-eyebrow::before {
+  background: linear-gradient(135deg, var(--h-accent) 0%, var(--h-accent-teal) 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  content: "";
+  flex-shrink: 0;
+  height: 6px;
+  width: 6px;
+}
+
+.h-section--muted .h-eyebrow {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(219, 234, 254, 0.52) 100%);
+  border-color: rgba(37, 99, 235, 0.22);
+}
+
+.h-section--dark .h-eyebrow {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(37, 99, 235, 0.22) 100%);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-color: rgba(147, 197, 253, 0.38);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  color: #dbeafe;
+}
+
+.h-section--dark .h-eyebrow::before {
+  background: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24);
+}
+
+.h-heading {
+  font-size: clamp(28px, 3.2vw, 42px);
+  margin-bottom: 14px;
+}
+
+.h-subheading {
+  color: var(--h-slate-600);
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.65;
+}
+
+/* Reusable Grids */
+.h-grid {
+  display: grid;
+  gap: var(--h-gutter);
+}
+
+.h-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.h-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.h-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 991px) {
+  .h-section {
+    padding: 56px 0;
+  }
+
+  .h-container {
+    padding: 0 20px;
+  }
+
+  .h-section-header {
+    margin-bottom: 32px;
+  }
+
+  .h-heading {
+    font-size: clamp(24px, 3vw, 34px);
+    margin-bottom: 10px;
+  }
+
+  .h-subheading {
+    font-size: 15px;
+  }
+
+  .h-module a.h-btn,
+  .h-module button.h-btn,
+  a.h-btn,
+  button.h-btn {
+    font-size: 14px;
+    padding: 12px 20px;
+  }
+
+  .h-grid--4,
+  .h-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .h-container {
+    padding: 0 18px;
+  }
+
+  .h-grid--2,
+  .h-grid--3,
+  .h-grid--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Reusable Buttons */
+.h-module a.h-btn,
+.h-module button.h-btn,
+a.h-btn,
+button.h-btn {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--h-radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--h-font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  gap: 9px;
+  justify-content: center;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  overflow: hidden;
+  padding: 14px 26px;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  transition:
+    background-color 0.28s var(--h-ease),
+    border-color 0.28s var(--h-ease),
+    color 0.28s var(--h-ease),
+    box-shadow 0.28s var(--h-ease),
+    transform 0.28s var(--h-ease);
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.h-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.28s var(--h-ease);
+}
+
+.h-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.h-btn:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+.h-btn:focus-visible {
+  outline: 2px solid var(--h-accent);
+  outline-offset: 3px;
+}
+
+.h-module a.h-btn--primary,
+.h-module button.h-btn--primary,
+a.h-btn--primary,
+button.h-btn--primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  border-color: #2563eb;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+  color: #ffffff;
+}
+
+.h-btn--primary::before {
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
+  content: "";
+  height: 100%;
+  left: -120%;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  transition: left 0.55s var(--h-ease);
+  width: 100%;
+  z-index: -1;
+}
+
+.h-btn--primary:hover::before {
+  left: 120%;
+}
+
+.h-module a.h-btn--primary:hover,
+.h-module a.h-btn--primary:focus,
+.h-module button.h-btn--primary:hover,
+.h-module button.h-btn--primary:focus,
+a.h-btn--primary:hover,
+button.h-btn--primary:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  border-color: #1d4ed8;
+  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.42);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.h-module a.h-btn--secondary,
+.h-module button.h-btn--secondary,
+a.h-btn--secondary,
+button.h-btn--secondary {
+  background-color: var(--h-surface);
+  border-color: var(--h-border-strong);
+  box-shadow: var(--h-shadow-xs);
+  color: var(--h-navy-900);
+}
+
+.h-module a.h-btn--secondary:hover,
+.h-module a.h-btn--secondary:focus,
+.h-module button.h-btn--secondary:hover,
+.h-module button.h-btn--secondary:focus,
+a.h-btn--secondary:hover,
+button.h-btn--secondary:hover {
+  background-color: var(--h-navy-900);
+  border-color: var(--h-navy-900);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.2);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.h-module a.h-btn--outline-light,
+.h-module button.h-btn--outline-light,
+a.h-btn--outline-light,
+button.h-btn--outline-light {
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+.h-module a.h-btn--outline-light:hover,
+.h-module a.h-btn--outline-light:focus,
+.h-module button.h-btn--outline-light:hover,
+.h-module button.h-btn--outline-light:focus,
+a.h-btn--outline-light:hover,
+button.h-btn--outline-light:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  color: var(--h-navy-900);
+  transform: translateY(-2px);
+}
+
+.h-module a.h-btn--ghost,
+a.h-btn--ghost {
+  background-color: transparent;
+  color: var(--h-accent);
+  padding: 6px 0;
+}
+
+.h-module a.h-btn--ghost:hover,
+.h-module a.h-btn--ghost:focus,
+a.h-btn--ghost:hover {
+  color: var(--h-accent-hover);
+}
+
+/* Reusable Card Surface */
+.h-card {
+  background-color: var(--h-surface);
+  border: 1px solid var(--h-border);
+  border-radius: var(--h-radius-lg);
+  box-shadow: var(--h-shadow-xs);
+  overflow: hidden;
+  transition: transform var(--h-duration) var(--h-ease), box-shadow var(--h-duration) var(--h-ease), border-color var(--h-duration) var(--h-ease);
+}
+
+.h-card:hover {
+  border-color: var(--h-border-strong);
+  box-shadow: var(--h-shadow-md);
+  transform: translateY(-4px);
+}
+
+/* Accessibility Helper */
+.h-sr-only {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Full-bleed DND Section Reset */
+.body-container--home .dnd-section,
+.body-container--home .dnd-section > .row-fluid,
+.dnd-section--full-bleed,
+.dnd-section--full-bleed > .row-fluid {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.body-container--home .dnd-section .dnd-column,
+.dnd-section--full-bleed .dnd-column {
+  padding: 0 !important;
+}
+
+/* ==========================================================================
+   IntersectionObserver AOS-Style Scroll Animations
+   Supports both [data-animate] and [data-aos] presets.
+   ========================================================================== */
+
+.h-anim-ready [data-animate],
+.h-anim-ready [data-aos] {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0);
+  transition:
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.h-anim-ready [data-animate="fade"],
+.h-anim-ready [data-aos="fade"] {
+  transform: none;
+}
+
+.h-anim-ready [data-animate="fade-down"],
+.h-anim-ready [data-aos="fade-down"] {
+  transform: translate3d(0, -36px, 0);
+}
+
+.h-anim-ready [data-animate="fade-left"],
+.h-anim-ready [data-aos="fade-left"] {
+  transform: translate3d(44px, 0, 0);
+}
+
+.h-anim-ready [data-animate="fade-right"],
+.h-anim-ready [data-aos="fade-right"] {
+  transform: translate3d(-44px, 0, 0);
+}
+
+.h-anim-ready [data-animate="zoom-in"],
+.h-anim-ready [data-aos="zoom-in"] {
+  transform: scale(0.9);
+}
+
+.h-anim-ready [data-animate="zoom-in-up"],
+.h-anim-ready [data-aos="zoom-in-up"] {
+  transform: translate3d(0, 34px, 0) scale(0.94);
+}
+
+.h-anim-ready [data-animate="flip-up"],
+.h-anim-ready [data-aos="flip-up"] {
+  transform: perspective(900px) translate3d(0, 28px, 0) rotateX(10deg);
+}
+
+.h-anim-ready [data-animate].is-visible,
+.h-anim-ready [data-aos].is-visible,
+.h-anim-ready [data-aos].aos-animate {
+  opacity: 1;
+  transform: none;
+}
+
+.h-anim-ready [data-animate-delay="1"],
+.h-anim-ready [data-aos-delay="100"] { transition-delay: 0.08s; }
+.h-anim-ready [data-animate-delay="2"],
+.h-anim-ready [data-aos-delay="200"] { transition-delay: 0.16s; }
+.h-anim-ready [data-animate-delay="3"],
+.h-anim-ready [data-aos-delay="300"] { transition-delay: 0.24s; }
+.h-anim-ready [data-animate-delay="4"],
+.h-anim-ready [data-aos-delay="400"] { transition-delay: 0.32s; }
+.h-anim-ready [data-animate-delay="5"],
+.h-anim-ready [data-aos-delay="500"] { transition-delay: 0.4s; }
+.h-anim-ready [data-animate-delay="6"],
+.h-anim-ready [data-aos-delay="600"] { transition-delay: 0.48s; }
+
+/* Never hide content inside HubSpot inline editor */
+.hs-inline-edit [data-animate],
+.hs-inline-edit [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h-anim-ready [data-animate],
+  .h-anim-ready [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .h-btn,
+  .h-card {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,128 @@
+<section id="info-popup-cards-{{ name }}" class="h-module h-section h-section--muted info-popup-cards" data-info-popup-cards>
+  <div class="h-container">
+    {% if module.section_header.eyebrow or module.section_header.heading or module.section_header.subheading %}
+      <header class="h-section-header h-section-header--center" data-animate="fade-up">
+        {% if module.section_header.eyebrow %}
+          <span class="h-eyebrow">{{ module.section_header.eyebrow|escape_html }}</span>
+        {% endif %}
+        {% if module.section_header.heading %}
+          <h2 class="h-heading">{{ module.section_header.heading|escape_html }}</h2>
+        {% endif %}
+        {% if module.section_header.subheading %}
+          <p class="h-subheading">{{ module.section_header.subheading|escape_html }}</p>
+        {% endif %}
+      </header>
+    {% endif %}
+
+    <div class="h-grid h-grid--3 info-popup-cards__grid">
+      {% for card in module.cards %}
+        {% set card_img = card.image.src %}
+        {% if not card_img %}
+          {% set mod_idx = loop.index0 % 3 %}
+          {% if mod_idx == 0 %}
+            {% set card_img = get_asset_url("../../images/corporate/popup-1.jpg") %}
+          {% elif mod_idx == 1 %}
+            {% set card_img = get_asset_url("../../images/corporate/popup-2.jpg") %}
+          {% else %}
+            {% set card_img = get_asset_url("../../images/corporate/popup-3.jpg") %}
+          {% endif %}
+        {% endif %}
+        {% set delay_step = ((loop.index0 % 3) + 1) %}
+
+        <article class="h-card info-popup-cards__card" data-animate="zoom-in-up" data-animate-delay="{{ delay_step }}">
+          <div class="info-popup-cards__media">
+            <img
+              class="info-popup-cards__img"
+              src="{{ card_img|escape_url }}"
+              alt="{{ card.image.alt|default(card.title)|escape_attr }}"
+              loading="{{ card.image.loading|default('lazy') }}"
+            >
+            <button
+              type="button"
+              class="info-popup-cards__plus-btn"
+              data-popup-open="{{ loop.index0 }}"
+              aria-haspopup="dialog"
+              aria-controls="info-popup-modal-{{ name }}"
+              aria-label="View details for {{ card.title|escape_attr }}"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="info-popup-cards__body">
+            {% if card.tag %}
+              <span class="info-popup-cards__tag">{{ card.tag|escape_html }}</span>
+            {% endif %}
+            {% if card.title %}
+              <h3 class="info-popup-cards__title">{{ card.title|escape_html }}</h3>
+            {% endif %}
+            {% if card.summary %}
+              <p class="info-popup-cards__summary">{{ card.summary|escape_html }}</p>
+            {% endif %}
+          </div>
+
+          <template data-popup-template="{{ loop.index0 }}">
+            <div class="info-popup-modal__inner">
+              <div class="info-popup-modal__media">
+                <img src="{{ card_img|escape_url }}" alt="{{ card.image.alt|default(card.title)|escape_attr }}">
+              </div>
+              <div class="info-popup-modal__body">
+                {% if card.tag %}
+                  <span class="h-eyebrow">{{ card.tag|escape_html }}</span>
+                {% endif %}
+                <h3 id="info-popup-modal-title-{{ name }}" class="info-popup-modal__title">{{ card.title|escape_html }}</h3>
+                {% if card.popup_content %}
+                  <div class="info-popup-modal__rich">{{ card.popup_content|sanitize_html }}</div>
+                {% endif %}
+                {% if card.popup_cta_text %}
+                  {% set cta_href = card.popup_cta_link.url.href or "#" %}
+                  {% if card.popup_cta_link.url.type == "EMAIL_ADDRESS" %}
+                    {% set cta_href = "mailto:" ~ cta_href %}
+                  {% endif %}
+                  <div class="info-popup-modal__footer">
+                    <a
+                      class="h-btn h-btn--primary"
+                      href="{{ cta_href|escape_url }}"
+                      {% if card.popup_cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+                    >
+                      {{ card.popup_cta_text|escape_html }}
+                    </a>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </template>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div
+    id="info-popup-modal-{{ name }}"
+    class="info-popup-modal"
+    data-popup-modal
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="info-popup-modal-title-{{ name }}"
+    hidden
+  >
+    <div class="info-popup-modal__backdrop" data-popup-close></div>
+    <div class="info-popup-modal__dialog" role="document">
+      <button
+        type="button"
+        class="info-popup-modal__close"
+        data-popup-close
+        aria-label="Close popup"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="info-popup-modal__slot" data-popup-slot></div>
+    </div>
+  </div>
+</section>

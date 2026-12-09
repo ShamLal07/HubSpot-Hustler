@@ -1,0 +1,250 @@
+{% set table_id = module.hubdb_table %}
+{% set data_mode = module.data_source|default("auto") %}
+{% set title_col = module.column_mapping.title_column|default("name") %}
+{% set cat_col = module.column_mapping.category_column|default("category") %}
+{% set desc_col = module.column_mapping.description_column|default("description") %}
+{% set img_col = module.column_mapping.image_column|default("image") %}
+{% set meta_col = module.column_mapping.meta_column|default("location") %}
+{% set link_col = module.column_mapping.link_column|default("url") %}
+{% set row_limit = module.query_options.limit|default(50) %}
+
+{# HubDB query (only runs when HubDB table is connected and mode is not forced to JSON) #}
+{% set rows = [] %}
+{% if data_mode != "json" and table_id %}
+  {% set query_str = "limit=" ~ row_limit %}
+  {% if module.query_options.order_by %}
+    {% set query_str = query_str ~ "&orderBy=" ~ module.query_options.order_by %}
+  {% endif %}
+  {% set rows = hubdb_table_rows(table_id, query_str) %}
+{% endif %}
+
+{% set using_hubdb = (data_mode != "json") and table_id and (rows|length > 0) %}
+{% set using_json_fallback = (data_mode == "json") or (data_mode == "auto" and not using_hubdb) %}
+
+{# Collect unique category names from real HubDB rows when active #}
+{% set categories = [] %}
+{% if using_hubdb %}
+  {% for row in rows %}
+    {% set raw_cat = row[cat_col] %}
+    {% if raw_cat is iterable and raw_cat is not string and raw_cat is not mapping %}
+      {% for opt in raw_cat %}
+        {% set opt_name = opt.name or opt.label or opt %}
+        {% if opt_name and opt_name not in categories %}
+          {% do categories.append(opt_name) %}
+        {% endif %}
+      {% endfor %}
+    {% elif raw_cat is mapping %}
+      {% set opt_name = raw_cat.name or raw_cat.label %}
+      {% if opt_name and opt_name not in categories %}
+        {% do categories.append(opt_name) %}
+      {% endif %}
+    {% elif raw_cat %}
+      {% if raw_cat not in categories %}
+        {% do categories.append(raw_cat) %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% set json_col_config = {
+  "title": title_col,
+  "category": cat_col,
+  "description": desc_col,
+  "image": img_col,
+  "meta": meta_col,
+  "link": link_col,
+  "limit": row_limit,
+  "cta": module.query_options.item_cta_text|default("View Details")
+} %}
+
+{% set json_image_map = {
+  "feature-1.jpg": get_asset_url("../../images/corporate/feature-1.jpg"),
+  "feature-3.jpg": get_asset_url("../../images/corporate/feature-3.jpg"),
+  "popup-2.jpg": get_asset_url("../../images/corporate/popup-2.jpg"),
+  "case-1.jpg": get_asset_url("../../images/corporate/case-1.jpg"),
+  "popup-3.jpg": get_asset_url("../../images/corporate/popup-3.jpg"),
+  "case-2.jpg": get_asset_url("../../images/corporate/case-2.jpg")
+} %}
+
+<section
+  id="hubdb-directory-{{ name }}"
+  class="h-module h-section h-section--muted hubdb-directory"
+  data-hubdb-directory
+  {% if using_json_fallback %}
+    data-source-mode="json"
+    data-json-url="{{ get_asset_url('../../data/partners.json')|escape_attr }}"
+    data-col-map="{{ json_col_config|tojson|escape_attr }}"
+    data-image-map="{{ json_image_map|tojson|escape_attr }}"
+  {% else %}
+    data-source-mode="hubdb"
+  {% endif %}
+>
+  <div class="h-container">
+    {% if module.section_header.eyebrow or module.section_header.heading or module.section_header.subheading %}
+      <header class="h-section-header h-section-header--center" data-animate="fade-up">
+        {% if module.section_header.eyebrow %}
+          <span class="h-eyebrow">{{ module.section_header.eyebrow|escape_html }}</span>
+        {% endif %}
+        {% if module.section_header.heading %}
+          <h2 class="h-heading">{{ module.section_header.heading|escape_html }}</h2>
+        {% endif %}
+        {% if module.section_header.subheading %}
+          <p class="h-subheading">{{ module.section_header.subheading|escape_html }}</p>
+        {% endif %}
+      </header>
+    {% endif %}
+
+    {% if using_hubdb or using_json_fallback %}
+      <div class="hubdb-directory__toolbar" data-animate="fade-up" data-animate-delay="1">
+        <div class="hubdb-directory__search-wrap">
+          <label class="h-sr-only" for="hubdb-search-{{ name }}">Search directory</label>
+          <span class="hubdb-directory__search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            id="hubdb-search-{{ name }}"
+            type="search"
+            class="hubdb-directory__search"
+            data-hubdb-search
+            placeholder="{{ module.query_options.search_placeholder|default('Search directory...')|escape_attr }}"
+          >
+        </div>
+
+        <div class="hubdb-directory__filters" data-hubdb-filters role="group" aria-label="Filter by category">
+          <button
+            type="button"
+            class="hubdb-directory__filter-btn is-active"
+            data-hubdb-filter="all"
+            aria-pressed="true"
+          >
+            {{ module.query_options.all_categories_text|default("All Categories")|escape_html }}
+          </button>
+          {% if using_hubdb %}
+            {% for cat in categories %}
+              <button
+                type="button"
+                class="hubdb-directory__filter-btn"
+                data-hubdb-filter="{{ cat|lower|escape_attr }}"
+                aria-pressed="false"
+              >
+                {{ cat|escape_html }}
+              </button>
+            {% endfor %}
+          {% endif %}
+        </div>
+
+        <div class="hubdb-directory__status" aria-live="polite">
+          Showing <strong data-hubdb-count>{{ using_hubdb ? rows|length : 0 }}</strong> of <span data-hubdb-total>{{ using_hubdb ? rows|length : 0 }}</span>
+        </div>
+      </div>
+
+      <div class="h-grid h-grid--3 hubdb-directory__grid" data-hubdb-grid>
+        {% if using_hubdb %}
+          {% for row in rows %}
+            {% set item_title = row[title_col] or row.hs_name or ("Record #" ~ row.hs_id) %}
+            {% set item_desc = row[desc_col] or "" %}
+            {% set item_meta = row[meta_col] or "" %}
+            {% set raw_img = row[img_col] %}
+            {% set item_img_url = "" %}
+            {% if raw_img is mapping %}
+              {% set item_img_url = raw_img.url or raw_img.src or "" %}
+            {% elif raw_img %}
+              {% set item_img_url = raw_img %}
+            {% endif %}
+
+            {% set item_cats = [] %}
+            {% set raw_cat = row[cat_col] %}
+            {% if raw_cat is iterable and raw_cat is not string and raw_cat is not mapping %}
+              {% for opt in raw_cat %}
+                {% set opt_name = opt.name or opt.label or opt %}
+                {% if opt_name %}
+                  {% do item_cats.append(opt_name) %}
+                {% endif %}
+              {% endfor %}
+            {% elif raw_cat is mapping %}
+              {% set opt_name = raw_cat.name or raw_cat.label %}
+              {% if opt_name %}
+                {% do item_cats.append(opt_name) %}
+              {% endif %}
+            {% elif raw_cat %}
+              {% do item_cats.append(raw_cat) %}
+            {% endif %}
+
+            {% set item_cats_attr = item_cats|join("|")|lower %}
+            {% set item_link = row[link_col] or "" %}
+            {% if not item_link and row.hs_path %}
+              {% set item_link = request.path ~ "/" ~ row.hs_path %}
+            {% endif %}
+
+            <article
+              class="h-card hubdb-directory__card"
+              data-hubdb-card
+              data-categories="{{ item_cats_attr|escape_attr }}"
+              data-search="{{ (item_title ~ ' ' ~ item_cats|join(' ') ~ ' ' ~ item_desc ~ ' ' ~ item_meta)|lower|escape_attr }}"
+              data-animate="zoom-in-up"
+              data-animate-delay="{{ (loop.index0 % 3) + 1 }}"
+            >
+              {% if item_img_url %}
+                <div class="hubdb-directory__media">
+                  <img src="{{ item_img_url|escape_url }}" alt="{{ item_title|escape_attr }}" loading="lazy">
+                </div>
+              {% endif %}
+
+              <div class="hubdb-directory__body">
+                {% if item_cats|length > 0 %}
+                  <div class="hubdb-directory__tags">
+                    {% for c in item_cats %}
+                      <span class="hubdb-directory__tag">{{ c|escape_html }}</span>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+
+                <h3 class="hubdb-directory__title">{{ item_title|escape_html }}</h3>
+
+                {% if item_meta %}
+                  <p class="hubdb-directory__meta">{{ item_meta|escape_html }}</p>
+                {% endif %}
+
+                {% if item_desc %}
+                  <p class="hubdb-directory__desc">{{ item_desc|striptags|truncate(150)|escape_html }}</p>
+                {% endif %}
+
+                {% if item_link %}
+                  <a class="hubdb-directory__link" href="{{ item_link|escape_url }}">
+                    <span>{{ module.query_options.item_cta_text|default("View Details")|escape_html }}</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </a>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      <div class="hubdb-directory__empty" data-hubdb-empty hidden>
+        <p data-hubdb-empty-text>{{ module.query_options.empty_message|escape_html }}</p>
+        <button type="button" class="h-btn h-btn--secondary" data-hubdb-reset>
+          Reset Filters
+        </button>
+      </div>
+
+    {% elif table_id and rows|length == 0 %}
+      <div class="hubdb-directory__notice">
+        <h3>HubDB table connected, no published rows yet</h3>
+        <p>Add and publish rows in your selected HubDB table to populate this directory automatically.</p>
+      </div>
+    {% else %}
+      <div class="hubdb-directory__notice">
+        <h3>Connect a HubDB Table</h3>
+        <p>Select a published HubDB table in the <strong>HubDB Directory</strong> module settings to display live records with category filtering and search.</p>
+        <p class="hubdb-directory__schema-hint">Recommended columns: <code>{{ title_col }}</code>, <code>{{ cat_col }}</code>, <code>{{ desc_col }}</code>, <code>{{ img_col }}</code>, <code>{{ meta_col }}</code>, <code>{{ link_col }}</code></p>
+      </div>
+    {% endif %}
+  </div>
+</section>

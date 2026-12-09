@@ -1,0 +1,56 @@
+[
+  {
+    "id": "partner-01",
+    "name": "CloudScale Systems",
+    "category": { "name": "Cloud Architecture" },
+    "location": "San Francisco, USA",
+    "description": "Enterprise cloud migration, multi-region Kubernetes orchestration, and automated DevSecOps pipelines for high-growth SaaS leaders.",
+    "image": { "key": "feature-1.jpg", "alt": "CloudScale Systems headquarters" },
+    "url": "#"
+  },
+  {
+    "id": "partner-02",
+    "name": "Apex RevOps Partners",
+    "category": { "name": "CRM & RevOps" },
+    "location": "London, UK",
+    "description": "End-to-end HubSpot CRM architecture, revenue attribution modeling, and automated lifecycle orchestration for global B2B sales teams.",
+    "image": { "key": "feature-3.jpg", "alt": "Apex RevOps advisory team" },
+    "url": "#"
+  },
+  {
+    "id": "partner-03",
+    "name": "Vanguard CyberTrust",
+    "category": { "name": "Security & Compliance" },
+    "location": "Toronto, Canada",
+    "description": "SOC 2 Type II readiness, zero-trust identity governance, and continuous compliance telemetry for regulated enterprise platforms.",
+    "image": { "key": "popup-2.jpg", "alt": "Vanguard CyberTrust infrastructure" },
+    "url": "#"
+  },
+  {
+    "id": "partner-04",
+    "name": "Stratos Data Foundry",
+    "category": { "name": "Cloud Architecture" },
+    "location": "Berlin, Germany",
+    "description": "Real-time data lakehouse engineering, HubDB synchronization, and low-latency analytics APIs built for multinational operations.",
+    "image": { "key": "case-1.jpg", "alt": "Stratos Data Foundry campus" },
+    "url": "#"
+  },
+  {
+    "id": "partner-05",
+    "name": "Meridian Growth Lab",
+    "category": { "name": "CRM & RevOps" },
+    "location": "Singapore",
+    "description": "Conversion architecture, regional portal localization, and high-velocity digital enablement across APAC enterprise markets.",
+    "image": { "key": "popup-3.jpg", "alt": "Meridian Growth Lab collaboration" },
+    "url": "#"
+  },
+  {
+    "id": "partner-06",
+    "name": "Aegis Governance Group",
+    "category": { "name": "Security & Compliance" },
+    "location": "New York, USA",
+    "description": "Enterprise risk management, ISO 27001 controls, and automated vendor security auditing for financial and healthcare organizations.",
+    "image": { "key": "case-2.jpg", "alt": "Aegis Governance Group office" },
+    "url": "#"
+  }
+]

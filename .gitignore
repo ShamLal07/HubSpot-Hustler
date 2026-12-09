@@ -1,0 +1,33 @@
+# Environment & Secrets
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*
+
+# HubSpot CLI Config & Access Tokens
+hubspot.config.yml
+hubspot.config.yaml
+.hscli/
+hs_config.yml
+
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+build/
+
+# Logs & OS Files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor Folders
+.vscode/
+.idea/

@@ -1,0 +1,216 @@
+.content-slider__header {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: space-between;
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+}
+
+.content-slider__intro {
+  max-width: 640px;
+}
+
+.content-slider__nav {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.content-slider .content-slider__arrow,
+.content-slider .content-slider__arrow:focus,
+.content-slider .content-slider__arrow:active {
+  align-items: center;
+  background: var(--h-surface);
+  background-color: var(--h-surface);
+  border: 1px solid var(--h-border-strong);
+  border-radius: 50%;
+  box-shadow: none;
+  color: var(--h-navy-900);
+  cursor: pointer;
+  display: inline-flex;
+  height: 48px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.25s var(--h-ease), border-color 0.25s var(--h-ease), color 0.25s var(--h-ease), transform 0.25s var(--h-ease);
+  width: 48px;
+}
+
+.content-slider .content-slider__arrow:hover,
+.content-slider .content-slider__arrow:focus-visible {
+  background: var(--h-accent);
+  background-color: var(--h-accent);
+  border-color: var(--h-accent);
+  color: #ffffff;
+  padding: 0;
+  transform: translateY(-2px);
+}
+
+.content-slider__count {
+  color: var(--h-slate-600);
+  font-family: var(--h-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  min-width: 56px;
+  text-align: center;
+}
+
+.content-slider__viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.content-slider__track {
+  display: flex;
+  transition: transform 0.55s var(--h-ease);
+  will-change: transform;
+}
+
+.content-slider__slide {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+.content-slider__card {
+  background-color: var(--h-surface);
+  border: 1px solid var(--h-border);
+  border-radius: var(--h-radius-xl);
+  box-shadow: var(--h-shadow-sm);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  overflow: hidden;
+}
+
+.content-slider__media {
+  min-height: 440px;
+  position: relative;
+}
+
+.content-slider__media img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.content-slider__metric {
+  background-color: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--h-radius-pill);
+  bottom: 20px;
+  color: #ffffff;
+  font-family: var(--h-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  left: 20px;
+  padding: 8px 16px;
+  position: absolute;
+}
+
+.content-slider__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 4vw, 52px);
+}
+
+.content-slider__tag {
+  color: var(--h-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.content-slider__title {
+  color: var(--h-navy-900);
+  font-size: clamp(22px, 2.4vw, 30px);
+  margin-bottom: 14px;
+}
+
+.content-slider__text {
+  color: var(--h-slate-600);
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.content-slider__author {
+  border-left: 3px solid var(--h-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 26px;
+  padding-left: 14px;
+}
+
+.content-slider__author-name {
+  color: var(--h-navy-900);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.content-slider__author-role {
+  color: var(--h-slate-500);
+  font-size: 13px;
+}
+
+.content-slider__dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.content-slider__dot {
+  background-color: var(--h-border-strong);
+  border: none;
+  border-radius: var(--h-radius-pill);
+  cursor: pointer;
+  height: 8px;
+  padding: 0;
+  transition: width 0.3s var(--h-ease), background-color 0.25s ease;
+  width: 10px;
+}
+
+.content-slider__dot.is-active {
+  background-color: var(--h-accent);
+  width: 28px;
+}
+
+@media (max-width: 991px) {
+  .content-slider__media {
+    min-height: 320px;
+  }
+
+  .content-slider__body {
+    padding: 28px;
+  }
+
+  .content-slider__title {
+    font-size: 22px;
+  }
+
+  .content-slider__text {
+    font-size: 14.5px;
+    margin-bottom: 18px;
+  }
+
+  .content-slider__author {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .content-slider__card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content-slider__media {
+    aspect-ratio: 16 / 9;
+    min-height: 220px;
+  }
+}

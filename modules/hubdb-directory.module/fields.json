@@ -1,0 +1,160 @@
+[
+  {
+    "id": "section_header",
+    "name": "section_header",
+    "label": "Section Header",
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "section_header.eyebrow",
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "type": "text",
+        "default": "Live Directory"
+      },
+      {
+        "id": "section_header.heading",
+        "name": "heading",
+        "label": "Heading",
+        "type": "text",
+        "default": "Explore our certified partners and resources"
+      },
+      {
+        "id": "section_header.subheading",
+        "name": "subheading",
+        "label": "Subheading",
+        "type": "text",
+        "default": "Filter dynamically by category or search directly across live HubDB records."
+      }
+    ]
+  },
+  {
+    "id": "data_source",
+    "name": "data_source",
+    "label": "Data Source Mode",
+    "help_text": "Auto uses HubDB when a table is selected, and temporarily falls back to data/partners.json on HubSpot Free accounts.",
+    "type": "choice",
+    "display": "select",
+    "tab": "CONTENT",
+    "choices": [
+      [ "auto", "Auto (HubDB when connected, JSON fallback)" ],
+      [ "json", "Local JSON Data (Temporary Free Mode)" ],
+      [ "hubdb", "HubDB Only" ]
+    ],
+    "default": "auto"
+  },
+  {
+    "id": "hubdb_table",
+    "name": "hubdb_table",
+    "label": "HubDB Table",
+    "help_text": "Select a published HubDB table to power this directory with live data.",
+    "type": "hubdbtable",
+    "tab": "CONTENT"
+  },
+  {
+    "id": "column_mapping",
+    "name": "column_mapping",
+    "label": "HubDB Column Mapping",
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "column_mapping.title_column",
+        "name": "title_column",
+        "label": "Title Column Name",
+        "type": "text",
+        "default": "name"
+      },
+      {
+        "id": "column_mapping.category_column",
+        "name": "category_column",
+        "label": "Category Column Name",
+        "type": "text",
+        "default": "category"
+      },
+      {
+        "id": "column_mapping.description_column",
+        "name": "description_column",
+        "label": "Description Column Name",
+        "type": "text",
+        "default": "description"
+      },
+      {
+        "id": "column_mapping.image_column",
+        "name": "image_column",
+        "label": "Image Column Name",
+        "type": "text",
+        "default": "image"
+      },
+      {
+        "id": "column_mapping.meta_column",
+        "name": "meta_column",
+        "label": "Meta / Location Column Name",
+        "type": "text",
+        "default": "location"
+      },
+      {
+        "id": "column_mapping.link_column",
+        "name": "link_column",
+        "label": "Link / URL Column Name",
+        "type": "text",
+        "default": "url"
+      }
+    ]
+  },
+  {
+    "id": "query_options",
+    "name": "query_options",
+    "label": "Directory Controls",
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "query_options.limit",
+        "name": "limit",
+        "label": "Max Rows to Display",
+        "type": "number",
+        "min": 1,
+        "max": 250,
+        "step": 1,
+        "default": 50
+      },
+      {
+        "id": "query_options.order_by",
+        "name": "order_by",
+        "label": "Order By Column (optional)",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "query_options.search_placeholder",
+        "name": "search_placeholder",
+        "label": "Search Input Placeholder",
+        "type": "text",
+        "default": "Search by name, category, or keyword..."
+      },
+      {
+        "id": "query_options.all_categories_text",
+        "name": "all_categories_text",
+        "label": "All Categories Button Text",
+        "type": "text",
+        "default": "All Categories"
+      },
+      {
+        "id": "query_options.empty_message",
+        "name": "empty_message",
+        "label": "No Matches Message",
+        "type": "text",
+        "default": "No matching HubDB records found. Try adjusting your search or category filter."
+      },
+      {
+        "id": "query_options.item_cta_text",
+        "name": "item_cta_text",
+        "label": "Item Link Label",
+        "type": "text",
+        "default": "View Details"
+      }
+    ]
+  }
+]

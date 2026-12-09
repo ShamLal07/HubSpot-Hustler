@@ -1,0 +1,365 @@
+[
+  {
+    "id": "cta_banner",
+    "name": "cta_banner",
+    "label": "Pre-Footer CTA Banner",
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "cta_banner.show_banner",
+        "name": "show_banner",
+        "label": "Show Pre-Footer Banner",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "cta_banner.eyebrow",
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "type": "text",
+        "default": "Start Your Transformation"
+      },
+      {
+        "id": "cta_banner.heading",
+        "name": "heading",
+        "label": "Headline",
+        "type": "text",
+        "default": "Ready to scale your enterprise digital architecture?"
+      },
+      {
+        "id": "cta_banner.description",
+        "name": "description",
+        "label": "Description",
+        "type": "text",
+        "default": "Speak with our solutions architects for a tailored platform walkthrough and security assessment."
+      },
+      {
+        "id": "cta_banner.primary_cta_text",
+        "name": "primary_cta_text",
+        "label": "Primary Button Label",
+        "type": "text",
+        "default": "Schedule Consultation"
+      },
+      {
+        "id": "cta_banner.primary_cta_link",
+        "name": "primary_cta_link",
+        "label": "Primary Button Link",
+        "type": "link",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "#"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "id": "cta_banner.secondary_cta_text",
+        "name": "secondary_cta_text",
+        "label": "Secondary Button Label",
+        "type": "text",
+        "default": "Explore Directory"
+      },
+      {
+        "id": "cta_banner.secondary_cta_link",
+        "name": "secondary_cta_link",
+        "label": "Secondary Button Link",
+        "type": "link",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "#hubdb-directory"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "brand_group",
+    "name": "brand_group",
+    "label": "Brand & Contact",
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "brand_group.logo_image",
+        "name": "logo_image",
+        "label": "Footer Logo Image",
+        "type": "image",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "default": {
+          "src": "",
+          "alt": "Hustler Corporate",
+          "loading": "lazy"
+        }
+      },
+      {
+        "id": "brand_group.brand_name",
+        "name": "brand_name",
+        "label": "Brand Name",
+        "type": "text",
+        "default": "Hustler"
+      },
+      {
+        "id": "brand_group.tagline",
+        "name": "tagline",
+        "label": "Company Summary",
+        "type": "text",
+        "default": "Modular enterprise digital experiences engineered for performance, governance, and sustainable growth."
+      },
+      {
+        "id": "brand_group.contact_email",
+        "name": "contact_email",
+        "label": "Contact Email",
+        "type": "text",
+        "default": "hello@hustlercorp.com"
+      },
+      {
+        "id": "brand_group.contact_phone",
+        "name": "contact_phone",
+        "label": "Contact Phone",
+        "type": "text",
+        "default": "+1 (800) 555-0194"
+      },
+      {
+        "id": "brand_group.address",
+        "name": "address",
+        "label": "Office Address",
+        "type": "text",
+        "default": "2 Canal Park, Cambridge, MA 02141"
+      }
+    ]
+  },
+  {
+    "id": "link_columns",
+    "name": "link_columns",
+    "label": "Footer Link Columns",
+    "type": "group",
+    "tab": "CONTENT",
+    "occurrence": {
+      "min": 1,
+      "max": 4,
+      "default": 3,
+      "sorting_label_field": "link_columns.column_title"
+    },
+    "children": [
+      {
+        "id": "link_columns.column_title",
+        "name": "column_title",
+        "label": "Column Heading",
+        "type": "text",
+        "default": "Solutions"
+      },
+      {
+        "id": "link_columns.links",
+        "name": "links",
+        "label": "Column Links",
+        "type": "group",
+        "occurrence": {
+          "min": 1,
+          "max": 8,
+          "default": 4,
+          "sorting_label_field": "link_columns.links.item_text"
+        },
+        "children": [
+          {
+            "id": "link_columns.links.item_text",
+            "name": "item_text",
+            "label": "Link Text",
+            "type": "text",
+            "default": "Overview"
+          },
+          {
+            "id": "link_columns.links.item_link",
+            "name": "item_link",
+            "label": "Link URL",
+            "type": "link",
+            "default": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "#"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ]
+      }
+    ],
+    "default": [
+      {
+        "column_title": "Solutions",
+        "links": [
+          { "item_text": "Core Capabilities", "item_link": { "url": { "type": "EXTERNAL", "href": "#feature-cards" }, "open_in_new_tab": false, "no_follow": false } },
+          { "item_text": "Platform Architecture", "item_link": { "url": { "type": "EXTERNAL", "href": "#content-tabs" }, "open_in_new_tab": false, "no_follow": false } },
+          { "item_text": "Service Specifications", "item_link": { "url": { "type": "EXTERNAL", "href": "#info-popup-cards" }, "open_in_new_tab": false, "no_follow": false } },
+          { "item_text": "Global Infrastructure", "item_link": { "url": { "type": "EXTERNAL", "href": "#parallax-banner" }, "open_in_new_tab": false, "no_follow": false } }
+        ]
+      },
+      {
+        "column_title": "Resources",
+        "links": [
+          { "item_text": "Client Outcomes", "item_link": { "url": { "type": "EXTERNAL", "href": "#content-slider" }, "open_in_new_tab": false, "no_follow": false } },
+          { "item_text": "Partner Directory", "item_link": { "url": { "type": "EXTERNAL", "href": "#hubdb-directory" }, "open_in_new_tab": false, "no_follow": false } },
+          { "item_text": "FAQs", "item_link": { "url": { "type": "EXTERNAL", "href": "#faq-accordion" }, "open_in_new_tab": false, "no_follow": false } },
+          { "item_text": "Pricing Plans", "item_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false } }
+        ]
+      },
+      {
+        "column_title": "Company",
+        "links": [
+          { "item_text": "About Us", "item_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false } },
+          { "item_text": "Contact Advisory", "item_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false } },
+          { "item_text": "Landing Page", "item_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false } }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "social_links",
+    "name": "social_links",
+    "label": "Social Profiles",
+    "type": "group",
+    "tab": "CONTENT",
+    "occurrence": {
+      "min": 0,
+      "max": 6,
+      "default": 3,
+      "sorting_label_field": "social_links.network"
+    },
+    "children": [
+      {
+        "id": "social_links.network",
+        "name": "network",
+        "label": "Network",
+        "type": "choice",
+        "display": "select",
+        "choices": [
+          [ "linkedin", "LinkedIn" ],
+          [ "x", "X / Twitter" ],
+          [ "github", "GitHub" ],
+          [ "youtube", "YouTube" ]
+        ],
+        "default": "linkedin"
+      },
+      {
+        "id": "social_links.profile_link",
+        "name": "profile_link",
+        "label": "Profile Link",
+        "type": "link",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "https://www.linkedin.com"
+          },
+          "open_in_new_tab": true,
+          "no_follow": false
+        }
+      }
+    ],
+    "default": [
+      {
+        "network": "linkedin",
+        "profile_link": { "url": { "type": "EXTERNAL", "href": "https://www.linkedin.com" }, "open_in_new_tab": true, "no_follow": false }
+      },
+      {
+        "network": "x",
+        "profile_link": { "url": { "type": "EXTERNAL", "href": "https://x.com" }, "open_in_new_tab": true, "no_follow": false }
+      },
+      {
+        "network": "github",
+        "profile_link": { "url": { "type": "EXTERNAL", "href": "https://github.com" }, "open_in_new_tab": true, "no_follow": false }
+      }
+    ]
+  },
+  {
+    "id": "bottom_bar",
+    "name": "bottom_bar",
+    "label": "Bottom Copyright Bar",
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "bottom_bar.copyright_suffix",
+        "name": "copyright_suffix",
+        "label": "Copyright Notice",
+        "type": "text",
+        "default": "Hustler Enterprise. All rights reserved."
+      },
+      {
+        "id": "bottom_bar.legal_links",
+        "name": "legal_links",
+        "label": "Legal Links",
+        "type": "group",
+        "occurrence": {
+          "min": 0,
+          "max": 5,
+          "default": 3,
+          "sorting_label_field": "bottom_bar.legal_links.item_text"
+        },
+        "children": [
+          {
+            "id": "bottom_bar.legal_links.item_text",
+            "name": "item_text",
+            "label": "Link Text",
+            "type": "text",
+            "default": "Privacy Policy"
+          },
+          {
+            "id": "bottom_bar.legal_links.item_link",
+            "name": "item_link",
+            "label": "Link URL",
+            "type": "link",
+            "default": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "#"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ],
+        "default": [
+          { "item_text": "Privacy Policy", "item_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false } },
+          { "item_text": "Terms of Service", "item_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false } },
+          { "item_text": "Security", "item_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false } }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trust_badges",
+    "name": "trust_badges",
+    "label": "Trust & Compliance Badges",
+    "type": "group",
+    "tab": "CONTENT",
+    "occurrence": {
+      "min": 0,
+      "max": 6,
+      "default": 4,
+      "sorting_label_field": "trust_badges.badge_text"
+    },
+    "children": [
+      {
+        "id": "trust_badges.badge_text",
+        "name": "badge_text",
+        "label": "Badge Text",
+        "type": "text",
+        "default": "SOC 2 Type II Certified"
+      }
+    ],
+    "default": [
+      { "badge_text": "SOC 2 Type II Certified" },
+      { "badge_text": "ISO 27001 Compliant" },
+      { "badge_text": "99.99% Uptime SLA" },
+      { "badge_text": "24/7 Enterprise Support" }
+    ]
+  }
+]

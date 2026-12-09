@@ -1,0 +1,77 @@
+<section
+  id="faq-accordion-{{ name }}"
+  class="h-module h-section faq-accordion"
+  data-faq-accordion
+  data-allow-multiple="{{ module.allow_multiple ? 'true' : 'false' }}"
+>
+  <div class="h-container faq-accordion__layout">
+    <div class="faq-accordion__intro" data-animate="fade-right">
+      {% if module.section_header.eyebrow %}
+        <span class="h-eyebrow">{{ module.section_header.eyebrow|escape_html }}</span>
+      {% endif %}
+      {% if module.section_header.heading %}
+        <h2 class="h-heading">{{ module.section_header.heading|escape_html }}</h2>
+      {% endif %}
+      {% if module.section_header.subheading %}
+        <p class="h-subheading faq-accordion__sub">{{ module.section_header.subheading|escape_html }}</p>
+      {% endif %}
+
+      {% if module.section_header.cta_text %}
+        {% set cta_href = module.section_header.cta_link.url.href or "#" %}
+        {% if module.section_header.cta_link.url.type == "EMAIL_ADDRESS" %}
+          {% set cta_href = "mailto:" ~ cta_href %}
+        {% endif %}
+        <div class="faq-accordion__cta">
+          <a
+            class="h-btn h-btn--secondary"
+            href="{{ cta_href|escape_url }}"
+            {% if module.section_header.cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+          >
+            {{ module.section_header.cta_text|escape_html }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="faq-accordion__list">
+      {% for faq in module.faqs %}
+        {% set is_first = loop.first %}
+        {% set item_id = "faq-" ~ name ~ "-" ~ loop.index %}
+        {% set delay_step = loop.index <= 5 ? loop.index : 5 %}
+
+        <div class="faq-accordion__item {% if is_first %}is-open{% endif %}" data-faq-item data-animate="fade-up" data-animate-delay="{{ delay_step }}">
+          <h3 class="faq-accordion__question-wrap">
+            <button
+              type="button"
+              id="{{ item_id }}-btn"
+              class="faq-accordion__trigger"
+              data-faq-trigger
+              aria-expanded="{{ is_first ? 'true' : 'false' }}"
+              aria-controls="{{ item_id }}-panel"
+            >
+              <span class="faq-accordion__question">{{ faq.question|escape_html }}</span>
+              <span class="faq-accordion__icon" aria-hidden="true">
+                <span class="faq-accordion__icon-bar"></span>
+                <span class="faq-accordion__icon-bar faq-accordion__icon-bar--v"></span>
+              </span>
+            </button>
+          </h3>
+
+          <div
+            id="{{ item_id }}-panel"
+            class="faq-accordion__panel"
+            role="region"
+            aria-labelledby="{{ item_id }}-btn"
+            {% if not is_first %}aria-hidden="true"{% endif %}
+          >
+            <div class="faq-accordion__panel-inner">
+              <div class="faq-accordion__answer">
+                {{ faq.answer|sanitize_html }}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

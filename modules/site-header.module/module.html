@@ -1,0 +1,220 @@
+{% set logo_href = module.logo_group.logo_link.url.href or "/" %}
+{% if module.logo_group.logo_link.url.type == "EMAIL_ADDRESS" %}
+  {% set logo_href = "mailto:" ~ logo_href %}
+{% endif %}
+
+{% macro render_hubspot_menu(items, depth) %}
+  {% for item in items %}
+    {% set has_children = item.children and depth < 2 %}
+    <li class="site-header__item {% if has_children %}site-header__item--has-dropdown{% endif %}">
+      <div class="site-header__item-row">
+        <a
+          class="site-header__link {% if item.activeNode %}is-active{% endif %}"
+          href="{{ item.url|default('#')|escape_url }}"
+          {% if item.linkTarget %}target="_blank" rel="noopener"{% endif %}
+          {% if item.activeNode %}aria-current="page"{% endif %}
+        >
+          <span>{{ item.label|escape_html }}</span>
+        </a>
+        {% if has_children %}
+          <button
+            type="button"
+            class="site-header__dropdown-toggle"
+            aria-expanded="false"
+            aria-label="Toggle {{ item.label|escape_attr }} submenu"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        {% endif %}
+      </div>
+
+      {% if has_children %}
+        <div class="site-header__dropdown" role="region" aria-label="{{ item.label|escape_attr }} submenu">
+          <ul class="site-header__dropdown-list">
+            {% for child in item.children %}
+              <li>
+                <a
+                  class="site-header__dropdown-link"
+                  href="{{ child.url|default('#')|escape_url }}"
+                  {% if child.linkTarget %}target="_blank" rel="noopener"{% endif %}
+                >
+                  <span class="site-header__dropdown-title">{{ child.label|escape_html }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </li>
+  {% endfor %}
+{% endmacro %}
+
+<header
+  id="site-header-{{ name }}"
+  class="h-module site-header {% if module.sticky_header %}site-header--sticky{% endif %}"
+  data-site-header
+>
+  <a href="#main-content" class="site-header__skip">Skip to main content</a>
+
+  <div class="h-container site-header__inner">
+    <a
+      class="site-header__brand"
+      href="{{ logo_href|escape_url }}"
+      {% if module.logo_group.logo_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+      aria-label="{{ module.logo_group.brand_name|default('Home')|escape_attr }}"
+    >
+      {% if module.logo_group.logo_image.src %}
+        <img
+          class="site-header__logo-img"
+          src="{{ module.logo_group.logo_image.src|escape_url }}"
+          alt="{{ module.logo_group.logo_image.alt|default(module.logo_group.brand_name)|escape_attr }}"
+          loading="eager"
+        >
+      {% else %}
+        <span class="site-header__logo-svg" aria-hidden="true">
+          <svg width="224" height="44" viewBox="0 0 228 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hh-hex-a-{{ name }}" x1="4" y1="4" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1E3A8A"/>
+                <stop offset="55%" stop-color="#2563EB"/>
+                <stop offset="100%" stop-color="#0EA5E9"/>
+              </linearGradient>
+              <linearGradient id="hh-hex-b-{{ name }}" x1="12" y1="8" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#2563EB"/>
+              </linearGradient>
+            </defs>
+            <path d="M23 3L39.5 12.5V33.5L23 43L6.5 33.5V12.5L23 3Z" fill="url(#hh-hex-a-{{ name }})"/>
+            <path d="M23 3L39.5 12.5L23 22L6.5 12.5L23 3Z" fill="#FFFFFF" fill-opacity="0.16"/>
+            <path d="M14.5 13.5V32.5M31.5 13.5V32.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M14.5 23.5L31.5 19.5" stroke="url(#hh-hex-b-{{ name }})" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M14.5 23.5L31.5 19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="31.5" cy="19.5" r="2.4" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.2"/>
+            <circle cx="14.5" cy="23.5" r="2.4" fill="#FFFFFF"/>
+            <line x1="52" y1="10" x2="52" y2="36" stroke="#CBD5E1" stroke-width="1.4"/>
+            <text x="64" y="25.5" fill="#0F172A" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="22" font-weight="800" letter-spacing="-0.6">{{ (module.logo_group.brand_name|default("HUSTLER"))|upper|escape_html }}</text>
+            <text x="64.5" y="37.5" fill="#2563EB" font-family="'Inter', sans-serif" font-size="8.6" font-weight="700" letter-spacing="2.4">IT &amp; CLOUD SYSTEMS</text>
+          </svg>
+        </span>
+      {% endif %}
+    </a>
+
+    <nav class="site-header__nav" id="site-nav-{{ name }}" aria-label="Primary navigation">
+      <ul class="site-header__menu">
+        {% if module.navigation_source == "hubspot_menu" and module.hubspot_menu %}
+          {% set hs_menu_tree = menu(module.hubspot_menu, "site_root").children %}
+          {{ render_hubspot_menu(hs_menu_tree, 1) }}
+        {% else %}
+          {% for item in module.nav_items %}
+            {% set has_dropdown = item.has_dropdown and item.dropdown_items|length > 0 %}
+            {% set item_href = item.link.url.href or "#" %}
+            {% if item.link.url.type == "EMAIL_ADDRESS" %}
+              {% set item_href = "mailto:" ~ item_href %}
+            {% endif %}
+
+            <li class="site-header__item {% if has_dropdown %}site-header__item--has-dropdown{% endif %}">
+              <div class="site-header__item-row">
+                <a
+                  class="site-header__link"
+                  href="{{ item_href|escape_url }}"
+                  {% if item.link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+                  {% if item.link.no_follow %}rel="nofollow"{% endif %}
+                >
+                  <span>{{ item.menu_label|escape_html }}</span>
+                </a>
+                {% if has_dropdown %}
+                  <button
+                    type="button"
+                    class="site-header__dropdown-toggle"
+                    aria-expanded="false"
+                    aria-label="Toggle {{ item.menu_label|escape_attr }} submenu"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                {% endif %}
+              </div>
+
+              {% if has_dropdown %}
+                <div class="site-header__dropdown" role="region" aria-label="{{ item.menu_label|escape_attr }} submenu">
+                  <ul class="site-header__dropdown-list">
+                    {% for sub in item.dropdown_items %}
+                      {% set sub_href = sub.link.url.href or "#" %}
+                      {% if sub.link.url.type == "EMAIL_ADDRESS" %}
+                        {% set sub_href = "mailto:" ~ sub_href %}
+                      {% endif %}
+                      <li>
+                        <a
+                          class="site-header__dropdown-link"
+                          href="{{ sub_href|escape_url }}"
+                          {% if sub.link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+                          {% if sub.link.no_follow %}rel="nofollow"{% endif %}
+                        >
+                          <span class="site-header__dropdown-title">{{ sub.item_label|escape_html }}</span>
+                          {% if sub.description %}
+                            <span class="site-header__dropdown-desc">{{ sub.description|escape_html }}</span>
+                          {% endif %}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              {% endif %}
+            </li>
+          {% endfor %}
+        {% endif %}
+      </ul>
+
+      {% if module.cta_group.show_cta and module.cta_group.cta_text %}
+        {% set cta_href = module.cta_group.cta_link.url.href or "#" %}
+        {% if module.cta_group.cta_link.url.type == "EMAIL_ADDRESS" %}
+          {% set cta_href = "mailto:" ~ cta_href %}
+        {% endif %}
+        <div class="site-header__mobile-cta">
+          <a
+            class="h-btn h-btn--primary site-header__cta-btn"
+            href="{{ cta_href|escape_url }}"
+            {% if module.cta_group.cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+          >
+            {{ module.cta_group.cta_text|escape_html }}
+          </a>
+        </div>
+      {% endif %}
+    </nav>
+
+    <div class="site-header__actions">
+      {% if module.cta_group.show_cta and module.cta_group.cta_text %}
+        {% set cta_href = module.cta_group.cta_link.url.href or "#" %}
+        {% if module.cta_group.cta_link.url.type == "EMAIL_ADDRESS" %}
+          {% set cta_href = "mailto:" ~ cta_href %}
+        {% endif %}
+        <a
+          class="h-btn h-btn--primary site-header__desktop-cta"
+          href="{{ cta_href|escape_url }}"
+          {% if module.cta_group.cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+        >
+          {{ module.cta_group.cta_text|escape_html }}
+        </a>
+      {% endif %}
+
+      <button
+        type="button"
+        class="site-header__burger"
+        aria-expanded="false"
+        aria-controls="site-nav-{{ name }}"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="site-header__burger-line"></span>
+        <span class="site-header__burger-line"></span>
+        <span class="site-header__burger-line"></span>
+      </button>
+    </div>
+  </div>
+  <div class="site-header__progress" aria-hidden="true">
+    <span class="site-header__progress-bar" data-scroll-progress></span>
+  </div>
+</header>
+<div class="site-header__spacer" data-header-spacer aria-hidden="true"></div>

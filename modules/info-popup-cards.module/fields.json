@@ -1,0 +1,139 @@
+[
+  {
+    "id": "section_header",
+    "name": "section_header",
+    "label": "Section Header",
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "section_header.eyebrow",
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "type": "text",
+        "default": "Deep Dive Insights"
+      },
+      {
+        "id": "section_header.heading",
+        "name": "heading",
+        "label": "Heading",
+        "type": "text",
+        "default": "Explore detailed service specifications"
+      },
+      {
+        "id": "section_header.subheading",
+        "name": "subheading",
+        "label": "Subheading",
+        "type": "text",
+        "default": "Select the plus icon on any pillar below to inspect deliverables, implementation timelines, and governance standards."
+      }
+    ]
+  },
+  {
+    "id": "cards",
+    "name": "cards",
+    "label": "Info Popup Cards",
+    "type": "group",
+    "tab": "CONTENT",
+    "occurrence": {
+      "min": 1,
+      "max": 9,
+      "default": 3,
+      "sorting_label_field": "cards.title"
+    },
+    "children": [
+      {
+        "id": "cards.image",
+        "name": "image",
+        "label": "Card Image",
+        "type": "image",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "default": {
+          "src": "",
+          "alt": "Service pillar preview",
+          "loading": "lazy"
+        }
+      },
+      {
+        "id": "cards.tag",
+        "name": "tag",
+        "label": "Tag",
+        "type": "text",
+        "default": "Pillar 01"
+      },
+      {
+        "id": "cards.title",
+        "name": "title",
+        "label": "Card Title",
+        "type": "text",
+        "default": "Advisory & Discovery"
+      },
+      {
+        "id": "cards.summary",
+        "name": "summary",
+        "label": "Short Summary",
+        "type": "text",
+        "default": "Comprehensive technical audits and stakeholder alignment prior to execution."
+      },
+      {
+        "id": "cards.popup_content",
+        "name": "popup_content",
+        "label": "Popup Details (Rich Text)",
+        "type": "richtext",
+        "default": "<p>Our discovery engagement benchmarks current architecture, identifies high-ROI automation paths, and produces an executive implementation blueprint.</p><ul><li>Systems and data-flow diagnostic within 10 business days</li><li>Risk register and security compliance mapping</li><li>Phased rollout plan with quarterly KPI milestones</li></ul>"
+      },
+      {
+        "id": "cards.popup_cta_text",
+        "name": "popup_cta_text",
+        "label": "Popup CTA Label",
+        "type": "text",
+        "default": "Discuss This Pillar"
+      },
+      {
+        "id": "cards.popup_cta_link",
+        "name": "popup_cta_link",
+        "label": "Popup CTA Link",
+        "type": "link",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "#"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ],
+    "default": [
+      {
+        "image": { "src": "", "alt": "Advisory and discovery", "loading": "lazy" },
+        "tag": "01 / Discovery",
+        "title": "Advisory & Roadmapping",
+        "summary": "Structured diagnostics and executive blueprints before a single line of code ships.",
+        "popup_content": "<p>We evaluate existing systems, customer journeys, and internal workflows to craft a prioritized modernization roadmap.</p><ul><li>Stakeholder workshops and capability gap analysis</li><li>TCO modeling and projected ROI milestones</li><li>Architecture blueprint ready for engineering sign-off</li></ul>",
+        "popup_cta_text": "Request Discovery Call",
+        "popup_cta_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "image": { "src": "", "alt": "Cloud integration", "loading": "lazy" },
+        "tag": "02 / Integration",
+        "title": "Connected Ecosystems",
+        "summary": "Bi-directional CRM, ERP, and analytics integrations built for zero data silos.",
+        "popup_content": "<p>Eliminate fragmented spreadsheets and manual exports with resilient API orchestration across your core stack.</p><ul><li>Real-time CRM and HubDB synchronization</li><li>Automated error handling, retries, and observability</li><li>Role-based permissions and audit logging</li></ul>",
+        "popup_cta_text": "Explore Integrations",
+        "popup_cta_link": { "url": { "type": "EXTERNAL", "href": "#hubdb-directory" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "image": { "src": "", "alt": "Enablement and optimization", "loading": "lazy" },
+        "tag": "03 / Optimization",
+        "title": "Continuous Enablement",
+        "summary": "Ongoing performance tuning, SLA monitoring, and team training post-launch.",
+        "popup_content": "<p>Long-term success requires active stewardship after launch day. Our enablement pods keep your teams ahead.</p><ul><li>Quarterly performance and Core Web Vitals reviews</li><li>Dedicated Slack/portal support with 99.9% SLA</li><li>Custom editor documentation and live team training</li></ul>",
+        "popup_cta_text": "See Support Plans",
+        "popup_cta_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false }
+      }
+    ]
+  }
+]

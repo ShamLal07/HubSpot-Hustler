@@ -1,0 +1,164 @@
+[
+  {
+    "id": "eyebrow",
+    "name": "eyebrow",
+    "label": "Eyebrow",
+    "type": "text",
+    "tab": "CONTENT",
+    "default": "Global Infrastructure"
+  },
+  {
+    "id": "heading",
+    "name": "heading",
+    "label": "Heading",
+    "type": "text",
+    "tab": "CONTENT",
+    "default": "Engineered for enterprise reliability across every region"
+  },
+  {
+    "id": "description",
+    "name": "description",
+    "label": "Description",
+    "type": "text",
+    "tab": "CONTENT",
+    "default": "Deploy mission-critical experiences backed by automated governance, low-latency global edge delivery, and dedicated architectural support."
+  },
+  {
+    "id": "background_image",
+    "name": "background_image",
+    "label": "Background Image",
+    "type": "image",
+    "tab": "CONTENT",
+    "responsive": true,
+    "resizable": true,
+    "show_loading": true,
+    "default": {
+      "src": "",
+      "alt": "Corporate architecture background",
+      "loading": "lazy"
+    }
+  },
+  {
+    "id": "primary_cta_text",
+    "name": "primary_cta_text",
+    "label": "Primary CTA Label",
+    "type": "text",
+    "tab": "CONTENT",
+    "default": "Request Architecture Review"
+  },
+  {
+    "id": "primary_cta_link",
+    "name": "primary_cta_link",
+    "label": "Primary CTA Link",
+    "type": "link",
+    "tab": "CONTENT",
+    "default": {
+      "url": {
+        "type": "EXTERNAL",
+        "href": "#"
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    }
+  },
+  {
+    "id": "secondary_cta_text",
+    "name": "secondary_cta_text",
+    "label": "Secondary CTA Label",
+    "type": "text",
+    "tab": "CONTENT",
+    "default": "View Security Standards"
+  },
+  {
+    "id": "secondary_cta_link",
+    "name": "secondary_cta_link",
+    "label": "Secondary CTA Link",
+    "type": "link",
+    "tab": "CONTENT",
+    "default": {
+      "url": {
+        "type": "EXTERNAL",
+        "href": "#faq-accordion"
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    }
+  },
+  {
+    "id": "highlights",
+    "name": "highlights",
+    "label": "Key Metrics",
+    "type": "group",
+    "tab": "CONTENT",
+    "occurrence": {
+      "min": 0,
+      "max": 4,
+      "default": 3,
+      "sorting_label_field": "highlights.metric_label"
+    },
+    "children": [
+      {
+        "id": "highlights.metric_value",
+        "name": "metric_value",
+        "label": "Metric Value",
+        "type": "text",
+        "default": "99.99%"
+      },
+      {
+        "id": "highlights.metric_label",
+        "name": "metric_label",
+        "label": "Metric Label",
+        "type": "text",
+        "default": "Uptime SLA"
+      }
+    ],
+    "default": [
+      { "metric_value": "99.99%", "metric_label": "Global Uptime SLA" },
+      { "metric_value": "42+", "metric_label": "Countries Supported" },
+      { "metric_value": "SOC 2", "metric_label": "Type II Certified" }
+    ]
+  },
+  {
+    "id": "styles",
+    "name": "styles",
+    "label": "Banner Settings",
+    "type": "group",
+    "tab": "STYLE",
+    "children": [
+      {
+        "id": "styles.alignment",
+        "name": "alignment",
+        "label": "Content Alignment",
+        "type": "choice",
+        "display": "select",
+        "choices": [
+          [ "left", "Left Aligned" ],
+          [ "center", "Centered" ]
+        ],
+        "default": "left"
+      },
+      {
+        "id": "styles.overlay_opacity",
+        "name": "overlay_opacity",
+        "label": "Overlay Opacity (%)",
+        "type": "number",
+        "display": "slider",
+        "min": 25,
+        "max": 90,
+        "step": 2,
+        "default": 56
+      },
+      {
+        "id": "styles.parallax_speed",
+        "name": "parallax_speed",
+        "label": "Parallax Intensity",
+        "type": "number",
+        "display": "slider",
+        "min": 0,
+        "max": 50,
+        "step": 5,
+        "default": 35
+      }
+    ]
+  }
+]

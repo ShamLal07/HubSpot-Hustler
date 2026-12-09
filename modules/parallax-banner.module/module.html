@@ -1,0 +1,87 @@
+{% set bg_src = module.background_image.src %}
+{% if not bg_src %}
+  {% set bg_src = get_asset_url("../../images/corporate/parallax-bg.jpg") %}
+{% endif %}
+{% set overlay_alpha = (module.styles.overlay_opacity|default(56)) / 100 %}
+{% set align_center = module.styles.alignment == "center" %}
+
+<section
+  id="parallax-banner-{{ name }}"
+  class="h-module h-section--dark parallax-banner {% if align_center %}parallax-banner--center{% endif %}"
+  data-parallax-banner
+  data-parallax-speed="{{ module.styles.parallax_speed|default(25) }}"
+>
+  <div
+    class="parallax-banner__bg"
+    data-parallax-layer
+    style="background-image: url('{{ bg_src|escape_url }}');"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="parallax-banner__overlay"
+    style="--parallax-overlay: {{ overlay_alpha }};"
+    aria-hidden="true"
+  ></div>
+
+  <div class="h-container parallax-banner__inner">
+    <div class="parallax-banner__content" data-animate="fade-right">
+      {% if module.eyebrow %}
+        <span class="h-eyebrow">{{ module.eyebrow|escape_html }}</span>
+      {% endif %}
+
+      {% if module.heading %}
+        <h2 class="h-heading parallax-banner__heading">{{ module.heading|escape_html }}</h2>
+      {% endif %}
+
+      {% if module.description %}
+        <p class="parallax-banner__desc">{{ module.description|escape_html }}</p>
+      {% endif %}
+
+      {% if module.primary_cta_text or module.secondary_cta_text %}
+        <div class="parallax-banner__actions">
+          {% if module.primary_cta_text %}
+            {% set p_href = module.primary_cta_link.url.href or "#" %}
+            {% if module.primary_cta_link.url.type == "EMAIL_ADDRESS" %}
+              {% set p_href = "mailto:" ~ p_href %}
+            {% endif %}
+            <a
+              class="h-btn h-btn--primary"
+              href="{{ p_href|escape_url }}"
+              {% if module.primary_cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+            >
+              {{ module.primary_cta_text|escape_html }}
+            </a>
+          {% endif %}
+
+          {% if module.secondary_cta_text %}
+            {% set s_href = module.secondary_cta_link.url.href or "#" %}
+            {% if module.secondary_cta_link.url.type == "EMAIL_ADDRESS" %}
+              {% set s_href = "mailto:" ~ s_href %}
+            {% endif %}
+            <a
+              class="h-btn h-btn--outline-light"
+              href="{{ s_href|escape_url }}"
+              {% if module.secondary_cta_link.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+            >
+              {{ module.secondary_cta_text|escape_html }}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if module.highlights|length > 0 %}
+      <div class="parallax-banner__metrics">
+        {% for item in module.highlights %}
+          <div class="parallax-banner__metric" data-animate="fade-left" data-animate-delay="{{ (loop.index0 % 4) + 1 }}">
+            <div class="parallax-banner__metric-main">
+              <span class="parallax-banner__metric-dot" aria-hidden="true"></span>
+              <span class="parallax-banner__metric-value">{{ item.metric_value|escape_html }}</span>
+            </div>
+            <span class="parallax-banner__metric-label">{{ item.metric_label|escape_html }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>

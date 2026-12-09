@@ -1,0 +1,159 @@
+[
+  {
+    "id": "section_header",
+    "name": "section_header",
+    "label": "Section Header",
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "section_header.eyebrow",
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "type": "text",
+        "default": "Client Spotlight"
+      },
+      {
+        "id": "section_header.heading",
+        "name": "heading",
+        "label": "Heading",
+        "type": "text",
+        "default": "Proven outcomes from global enterprise teams"
+      },
+      {
+        "id": "section_header.subheading",
+        "name": "subheading",
+        "label": "Subheading",
+        "type": "text",
+        "default": "Discover how organizations modernize operations and deliver measurable growth."
+      }
+    ]
+  },
+  {
+    "id": "slides",
+    "name": "slides",
+    "label": "Content Slides",
+    "type": "group",
+    "tab": "CONTENT",
+    "occurrence": {
+      "min": 1,
+      "max": 10,
+      "default": 3,
+      "sorting_label_field": "slides.title"
+    },
+    "children": [
+      {
+        "id": "slides.image",
+        "name": "image",
+        "label": "Slide Image",
+        "type": "image",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "default": {
+          "src": "",
+          "alt": "Case study visual",
+          "loading": "lazy"
+        }
+      },
+      {
+        "id": "slides.tag",
+        "name": "tag",
+        "label": "Industry Tag",
+        "type": "text",
+        "default": "Enterprise SaaS"
+      },
+      {
+        "id": "slides.metric",
+        "name": "metric",
+        "label": "Highlight Metric",
+        "type": "text",
+        "default": "+44% Operational Velocity"
+      },
+      {
+        "id": "slides.title",
+        "name": "title",
+        "label": "Slide Title",
+        "type": "text",
+        "default": "Consolidating 12 regional portals into one unified CMS"
+      },
+      {
+        "id": "slides.summary",
+        "name": "summary",
+        "label": "Slide Description",
+        "type": "text",
+        "default": "By standardizing on modular HubSpot components and real-time HubDB directories, regional marketing teams cut campaign launch cycles nearly in half."
+      },
+      {
+        "id": "slides.author_name",
+        "name": "author_name",
+        "label": "Attribution Name",
+        "type": "text",
+        "default": "Elena Vance"
+      },
+      {
+        "id": "slides.author_role",
+        "name": "author_role",
+        "label": "Attribution Role",
+        "type": "text",
+        "default": "VP of Digital Operations, Northstar Group"
+      },
+      {
+        "id": "slides.cta_text",
+        "name": "cta_text",
+        "label": "CTA Label",
+        "type": "text",
+        "default": "Read Case Study"
+      },
+      {
+        "id": "slides.cta_link",
+        "name": "cta_link",
+        "label": "CTA Link",
+        "type": "link",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "#"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ],
+    "default": [
+      {
+        "image": { "src": "", "alt": "Northstar Group digital portal", "loading": "lazy" },
+        "tag": "Financial Services",
+        "metric": "+44% Faster Launch",
+        "title": "Unifying 12 regional portals on a single modular system",
+        "summary": "Replacing fragmented legacy sites with reusable custom modules empowered regional marketers to ship compliant campaigns in days instead of weeks.",
+        "author_name": "Elena Vance",
+        "author_role": "VP of Digital Operations, Northstar Group",
+        "cta_text": "Explore Solution",
+        "cta_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "image": { "src": "", "alt": "Meridian Health directory workflow", "loading": "lazy" },
+        "tag": "Healthcare Technology",
+        "metric": "3.2x Lead Conversion",
+        "title": "Scaling a live provider directory powered by HubDB",
+        "summary": "Connecting clinical networks directly to HubDB enabled instant specialty filtering and search across 400+ partner locations without engineering tickets.",
+        "author_name": "Marcus Chen",
+        "author_role": "Director of Growth, Meridian Health",
+        "cta_text": "See Directory Demo",
+        "cta_link": { "url": { "type": "EXTERNAL", "href": "#hubdb-directory" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "image": { "src": "", "alt": "Apex Logistics automation", "loading": "lazy" },
+        "tag": "Global Logistics",
+        "metric": "99.98% Uptime",
+        "title": "Delivering resilient partner portals across 18 time zones",
+        "summary": "With standardized design tokens, accessible navigation, and automated CRM routing, Apex elevated partner satisfaction scores within one quarter.",
+        "author_name": "Priya Nair",
+        "author_role": "Chief Information Officer, Apex Freight",
+        "cta_text": "Talk With Us",
+        "cta_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false }
+      }
+    ]
+  }
+]

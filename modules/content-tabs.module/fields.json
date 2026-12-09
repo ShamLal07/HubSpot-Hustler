@@ -1,0 +1,148 @@
+[
+  {
+    "id": "section_header",
+    "name": "section_header",
+    "label": "Section Header",
+    "type": "group",
+    "tab": "CONTENT",
+    "children": [
+      {
+        "id": "section_header.eyebrow",
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "type": "text",
+        "default": "Platform Architecture"
+      },
+      {
+        "id": "section_header.heading",
+        "name": "heading",
+        "label": "Heading",
+        "type": "text",
+        "default": "One connected platform across four strategic pillars"
+      },
+      {
+        "id": "section_header.subheading",
+        "name": "subheading",
+        "label": "Subheading",
+        "type": "text",
+        "default": "Switch between workspaces to inspect how teams plan, automate, govern, and measure performance."
+      }
+    ]
+  },
+  {
+    "id": "tabs",
+    "name": "tabs",
+    "label": "Interactive Tabs (4 Tabs)",
+    "type": "group",
+    "tab": "CONTENT",
+    "occurrence": {
+      "min": 2,
+      "max": 8,
+      "default": 4,
+      "sorting_label_field": "tabs.tab_title"
+    },
+    "children": [
+      {
+        "id": "tabs.tab_title",
+        "name": "tab_title",
+        "label": "Tab Title",
+        "type": "text",
+        "default": "Workflow Automation"
+      },
+      {
+        "id": "tabs.tab_badge",
+        "name": "tab_badge",
+        "label": "Tab Step / Tag",
+        "type": "text",
+        "default": "01"
+      },
+      {
+        "id": "tabs.panel_heading",
+        "name": "panel_heading",
+        "label": "Panel Heading",
+        "type": "text",
+        "default": "Automate cross-team approvals with zero friction"
+      },
+      {
+        "id": "tabs.panel_content",
+        "name": "panel_content",
+        "label": "Panel Content",
+        "type": "richtext",
+        "default": "<p>Orchestrate multi-department workflows with conditional routing, automated SLA alerts, and real-time audit trails.</p><ul><li>Visual rule builder for operations and marketing leads</li><li>Instant CRM and HubDB webhook triggers</li><li>Role-based sign-off gates before publishing</li></ul>"
+      },
+      {
+        "id": "tabs.panel_image",
+        "name": "panel_image",
+        "label": "Panel Image",
+        "type": "image",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "default": {
+          "src": "",
+          "alt": "Platform workspace preview",
+          "loading": "lazy"
+        }
+      },
+      {
+        "id": "tabs.cta_text",
+        "name": "cta_text",
+        "label": "CTA Label",
+        "type": "text",
+        "default": "Explore Capability"
+      },
+      {
+        "id": "tabs.cta_link",
+        "name": "cta_link",
+        "label": "CTA Link",
+        "type": "link",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "#"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ],
+    "default": [
+      {
+        "tab_title": "Strategy & Planning",
+        "tab_badge": "01",
+        "panel_heading": "Align initiatives with live executive roadmaps",
+        "panel_content": "<p>Centralize quarterly objectives, resource budgets, and launch calendars so every department operates from a single source of truth.</p><ul><li>Portfolio-level visibility across business units</li><li>Automated dependency tracking and milestone alerts</li><li>Executive-ready status snapshots updated in real time</li></ul>",
+        "panel_image": { "src": "", "alt": "Strategy and planning workspace", "loading": "lazy" },
+        "cta_text": "Explore Planning",
+        "cta_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "tab_title": "Workflow Engine",
+        "tab_badge": "02",
+        "panel_heading": "Automate approvals and repetitive handoffs",
+        "panel_content": "<p>Replace email chains and spreadsheets with deterministic, auditable workflows that accelerate delivery without sacrificing compliance.</p><ul><li>Trigger automated actions from CRM and HubDB events</li><li>Built-in SLA escalation and audit history</li><li>Reusable templates for recurring campaign launches</li></ul>",
+        "panel_image": { "src": "", "alt": "Workflow automation engine", "loading": "lazy" },
+        "cta_text": "View Automations",
+        "cta_link": { "url": { "type": "EXTERNAL", "href": "#info-popup-cards" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "tab_title": "Data & HubDB",
+        "tab_badge": "03",
+        "panel_heading": "Power dynamic directories from structured tables",
+        "panel_content": "<p>Publish partner locators, product catalogs, and resource hubs directly from HubDB with instant search and category filtering.</p><ul><li>Zero-code row updates for non-technical editors</li><li>Fast client-side search paired with server-rendered HubL</li><li>Consistent card layouts across every regional page</li></ul>",
+        "panel_image": { "src": "", "alt": "HubDB structured data", "loading": "lazy" },
+        "cta_text": "Browse Directory",
+        "cta_link": { "url": { "type": "EXTERNAL", "href": "#hubdb-directory" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "tab_title": "Analytics & ROI",
+        "tab_badge": "04",
+        "panel_heading": "Measure engagement and conversion velocity",
+        "panel_content": "<p>Connect digital touchpoints to pipeline attribution so leadership can double down on high-performing programs with confidence.</p><ul><li>Attribution dashboards across landing pages and forms</li><li>Conversion funnel diagnostics by segment</li><li>Exportable executive summaries and SLA reporting</li></ul>",
+        "panel_image": { "src": "", "alt": "Analytics and ROI reporting", "loading": "lazy" },
+        "cta_text": "Request Analytics Demo",
+        "cta_link": { "url": { "type": "EXTERNAL", "href": "#" }, "open_in_new_tab": false, "no_follow": false }
+      }
+    ]
+  }
+]
